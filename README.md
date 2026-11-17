@@ -13,6 +13,7 @@ conditions and the failures left in place.
 - `docs/specs/` — specifications for the cores under test.
 - `docs/papers/` — long-form write-ups.
 - `docs/receipts/` — machine-readable receipts: hashes, verdicts, counts.
+- `attest/` — commitments over a private governance journal: leaf hashes and epoch roots, no content. Verifiable offline.
 - `docs/curriculum/` — teaching material.
 - `llm-guard-30day/` — a live preregistered test of a deterministic claim-checking gate, including its harness.
 
@@ -35,6 +36,30 @@ A receipt names the inputs, the checker version and the verdict. A `pass` means 
 nothing it could prove wrong. It never means the claim is true. Coverage is bounded by what the
 checker can parse, and every preregistration in this repository states that bound for the run it
 covers.
+
+## Checking the attestation yourself
+
+`attest/` holds one night's commitment over a governance journal that stays private: 341 leaf
+hashes across 41 epochs, plus the epoch roots. No journal entries, no payloads, no preimages.
+
+    node attest/verify.mjs attest/attestation_20261117.json
+
+Node 18 or newer, no dependencies, no network, no account. It rebuilds every epoch root from the
+leaf hashes and the corpus root from the epoch roots, and prints `VERDICT: PASS` only if what it
+computes equals what was pinned. Change one hash and it fails naming the epoch; delete one and it
+fails on the count.
+
+To check a single record you were shown, ask for its preimage and pass it:
+
+    node attest/verify.mjs attest/attestation_20261117.json --preimage row.json
+
+`row included` means that record is in the attested set. Alter one field and it reports that the
+record is not in the set. Records are disclosed case by case rather than published, which is the
+point: content is verifiable without being public.
+
+A hash set certifies agreement about bytes, and nothing about whether a decision was right. What
+it proves is narrower and more useful: nobody edited the set after the pin was written, and no
+leaf can be moved, dropped or reordered without the check naming where.
 
 ## Corrections
 
