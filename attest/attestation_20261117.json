@@ -1,0 +1,1779 @@
+{
+ "schema": "squirlos-attestation-v1",
+ "what_this_is": "Commitments over a private append-only governance journal. Leaf hashes only: no row content, no payload, no escrow text, no identifiers.",
+ "label": "ROOT-C3-2026-11-17-NIGHT",
+ "pinned_at": "2026-11-16T05:13:47.717Z",
+ "algorithm": "sha256-merkle-v1",
+ "canonicalization": "journal-canonical-v1: keys id,journal_id,epoch_id,outcome,reason,proposal_id,payload_hash,governance_hash,journaled_at,created_date; JSON no whitespace; leaf=sha256(text); parent=sha256(hexA+hexB as text); odd promoted; corpus over epoch roots sorted by epoch_id",
+ "corpus_root": "e9132954eba3f5598524a8e96fa8b5f4052b3bfaa78261cc485319c88b82ad18",
+ "leaf_count": 341,
+ "epoch_count": 41,
+ "epoch_roots": {
+  "EPOCH-0001": "2a41eadce706f2d1e9dbfe97208eb371ff18f6bd3b9cfd4d0f1957a68e7322bd",
+  "EPOCH-0002": "e22d532edc4602faf20e8e37eea0c21dcde4cd9b8bc5a4cfa62b7109f030d9aa",
+  "EPOCH-0003": "8a1acd1f6669c1b13bd147a15877f9b47311b723caac29d8998a57be7d3154fd",
+  "EPOCH-0004": "fc4a45ddf21aeb2a110e51912611e9a5a77f8896cbf0a8c12e6c317c2e184a93",
+  "EPOCH-0005": "f1d659cf099e739d372063e3ea637bd3ae56099a1673c6ca12978d4fced02a1d",
+  "EPOCH-0007": "9b0585db75bc275fbeed351df6ac258ca83c200c4e58258eacba239d1a61084d",
+  "EPOCH-0008": "192ceb5226766715a1db34c68d147e7f0f0a7242d83e7f494cbae949bc5cb346",
+  "EPOCH-0009": "51ed40d0af24bc32e241e7c1b8c804434af1d64db3d502aec16502e17db79ada",
+  "EPOCH-0010": "28050b5c703573cdfeb23b92762ddbc76004271a0040b4072dc57660089dba6f",
+  "EPOCH-0011": "a45a0e14166e972e62ce86fea0e6e011a4861bedbcb2069b9b2c5650adfe892d",
+  "EPOCH-0013": "db6a3c2a6e585dbbc31e856c730ab97dccbbbe773dc3fb11f543d85331c68c7b",
+  "EPOCH-0014": "866e87ffed79daa17a157317f53df8e989131014737dd07d4e1499c73e7b4125",
+  "EPOCH-0015": "4f560355a9a99a2d66c006b8e6a789ea51b16eae3b89f0c162e6d068331c6def",
+  "EPOCH-0016": "371af4f02de63cc86d0f90feea4131b22220448eb9eb2838c15ad01e27653ef4",
+  "EPOCH-0017": "51a7bf4154b5b9f89fe3be4fbd8b2ba5604f4aba35c6fc069437aad0fb2017af",
+  "EPOCH-0018": "55af1dacfdaaa51b7ac1e01847e0ab49774fbb2f1c50cbff2cbdfa81f81bad88",
+  "EPOCH-0019": "68323303141127e950c3e5ef63c8ecea4bade9f0444df1e80d1356a1f15df005",
+  "EPOCH-0021": "947bcaaf53e7e0e83afa518ba20a6dfd1f508accbcd5b88f473ecb8e2e4ff75c",
+  "EPOCH-A5-OVR-V3": "92ae3503c42455a2efd6ab187b760b484bfbb47bf6d86b21795a4007cc299260",
+  "EPOCH-A5-OVR-V4": "20f388dd02103565d887ae4617c52a641eb169ccc64a3ba0c51613f142b8e396",
+  "EPOCH-A5-R2-1": "4b5c8361ca3e7e0c6f02be3da980b5baad5cbb9af7230c2fb2858325eb73037d",
+  "EPOCH-BAT-p1": "22036a439620ee50aae40c95c209125ef75ef6cb47b06eee95f7dc6b4d6ecbf1",
+  "EPOCH-BAT-p2": "5bef393365935acd3f15e38a8fda8dd46b293365573dbb138b5015af914311fa",
+  "EPOCH-CLEAR-20261115-1": "7fd3f21f0731952335bb4e45eafbb2f4e25b9f7da54c7ab375bff19addabae4a",
+  "EPOCH-FA1-GATE-1": "f88e487c443ee910a583d4cd76239659523d6a7ea1c2ac154b5b14426d14ec13",
+  "EPOCH-FA2-GATE-2": "ffdc5e541fc4df859cde370a077fd37463c2cd619cc8d431f81edc412ecf073a",
+  "EPOCH-FA6-GATE-3": "76ce762b1a959d40a6508c03db2a4d433c2856dda4b64ab03eed1a0b98687b74",
+  "EPOCH-FA9-3": "f382c4b541028cb0e2891559286c0495c6abfbff7aa94447fd68caf4b83e9d2e",
+  "EPOCH-FA9-7": "825ddd20f2ec99e83af128a9b58dc8a8a61866d80789ffa2627793bc6a19e07a",
+  "EPOCH-LIVE-1": "2ae99b60940e80b20c54111ef9a6a8c17dca804dd4412a1e5d7f66f23400fdd6",
+  "EPOCH-LIVE-10": "39ae3b3dba40eea2ff0ca5ce7dcde433d5b52e16fef6d823ea7471c919abc814",
+  "EPOCH-LIVE-2": "00fff5c0631262eab7b0783dd654b20a3cc5911f509e17824e7cfc15bdaa80c0",
+  "EPOCH-LIVE-4": "b70fec8ea67b72145531a3ef571930f29abb5ba08b137154ff80fc146f1c1516",
+  "EPOCH-LIVE-5": "3aea260a6e849072f30395ee223a4932cf6e95628dc5ec40589405263797bd38",
+  "EPOCH-LIVE-6": "d2cfeb629940fe32e60134962252e3c889b90c68d220c7aa5ed8665bdfa1df1a",
+  "EPOCH-LIVE-7": "f714d614d8ddec3a9f82be84f956caa328523042ba05c468ddaa80ace3b4347d",
+  "EPOCH-LIVE-8": "54d08bd61d4064bd140020a6e6658401d736e437ecd35d5510285dd8c572876c",
+  "EPOCH-OVR-ST1": "ba7cc82e88069ebc0877ab66a772019f216d295c624bfdc9b536e46224b85af1",
+  "EPOCH-OVR-V1": "a03a0c4487bf804405cf0949495593a333969b227fc80540e36925e318a0c07e",
+  "EPOCH-OVR-W1": "0f6c4013bd579dc3eabea06df0d2f1323027a7a0b3c9532d6b318f002ef9578a",
+  "EPOCH-OVR-W2": "2c655d19515f50eb7d77d775f7d3c91eeeb3b743584f2cba67fe343f6f96f150"
+ },
+ "leaves": [
+  {
+   "i": 0,
+   "e": "EPOCH-0001",
+   "h": "9ac5dbdf32729e125d2054a8e15e31771f1779c97970c95be4afbaf316f2ff9f"
+  },
+  {
+   "i": 1,
+   "e": "EPOCH-0001",
+   "h": "391999c7b123c619be1a3691d59812aff15e18fd63425d918dfea57c42854da8"
+  },
+  {
+   "i": 2,
+   "e": "EPOCH-0001",
+   "h": "608cd68ad68e0174b091aa7fdab5888d14934c8d7666e8b00dc06a089e184be3"
+  },
+  {
+   "i": 3,
+   "e": "EPOCH-0002",
+   "h": "44dd4ef804deb86e72eb879d21fb7773cf460e3dae88be25443a0713300d6430"
+  },
+  {
+   "i": 4,
+   "e": "EPOCH-0002",
+   "h": "28d3a467af4a8e0435661dbf217fc06e7691fae41d97583c35233185dcc1c8d1"
+  },
+  {
+   "i": 5,
+   "e": "EPOCH-0002",
+   "h": "cb9a63e8ddce386a16de338637007767abeb0e82f2f3b4be7ea2b171fe5e8a54"
+  },
+  {
+   "i": 6,
+   "e": "EPOCH-0002",
+   "h": "525ed546466eecbf4ecbfb04254bca679b706a4945cc7602415ebe6693a440b5"
+  },
+  {
+   "i": 7,
+   "e": "EPOCH-0002",
+   "h": "43aae39f9afe48c0de13fd413a90e44054d69b1854b444bedb0d89c84fc07b72"
+  },
+  {
+   "i": 8,
+   "e": "EPOCH-0002",
+   "h": "6e848217b6bfc2b05385fbf5d08e6cfd87a11ae6cc4d16202c8aab537919b57f"
+  },
+  {
+   "i": 9,
+   "e": "EPOCH-0002",
+   "h": "cda6cefa07ebd20039c52c63f1b7303685b511045b8681812de03467f2f3d394"
+  },
+  {
+   "i": 10,
+   "e": "EPOCH-0002",
+   "h": "6d7feeb3df91b3fd3102b466111e6007678ed47667f61df31812f33ef0324abd"
+  },
+  {
+   "i": 11,
+   "e": "EPOCH-0002",
+   "h": "94e4e0c5e712c4ee36cc822b32408d9ed60338aaf73d1db30b8c2d9eda13abba"
+  },
+  {
+   "i": 12,
+   "e": "EPOCH-0002",
+   "h": "62e81327b849ac2bc83ef4dbdaa16fad7c09169316945dcaaf8585301770b4b4"
+  },
+  {
+   "i": 13,
+   "e": "EPOCH-0002",
+   "h": "49f25a7e4c256021d45d6ab0df974be22072729dc4069f9a2416989a38aeeca4"
+  },
+  {
+   "i": 14,
+   "e": "EPOCH-0002",
+   "h": "62bd8ae76ddc20c49658de34f22385c68243c3c589bb2deff2acb3b1e645efd0"
+  },
+  {
+   "i": 15,
+   "e": "EPOCH-0003",
+   "h": "8a1acd1f6669c1b13bd147a15877f9b47311b723caac29d8998a57be7d3154fd"
+  },
+  {
+   "i": 16,
+   "e": "EPOCH-0004",
+   "h": "fc4a45ddf21aeb2a110e51912611e9a5a77f8896cbf0a8c12e6c317c2e184a93"
+  },
+  {
+   "i": 17,
+   "e": "EPOCH-0005",
+   "h": "2eec58b4726e23f5ad6d77af3403f985c607407f9768f10e9c7541cb5033224a"
+  },
+  {
+   "i": 18,
+   "e": "EPOCH-0005",
+   "h": "19034947dfcdcb22154e782f97b5ac5b03ab295cfd2a7739642c1a7618c4e58b"
+  },
+  {
+   "i": 19,
+   "e": "EPOCH-0005",
+   "h": "0802857691e52c30d40ee1ddd96e8572ec9e3868037cb73f102a3948fe910381"
+  },
+  {
+   "i": 20,
+   "e": "EPOCH-0005",
+   "h": "1d193cfbd8cc36aafe1929c9b74c0bd684fd517087838da1029a7d95f7b60d21"
+  },
+  {
+   "i": 21,
+   "e": "EPOCH-0005",
+   "h": "0b74c4c8d1f5d3d1b44963d8ed6efd535e9a684cd5122f544e5084b0ee6180f3"
+  },
+  {
+   "i": 22,
+   "e": "EPOCH-0005",
+   "h": "52966fe8fae1799ff51697c33a91843c0115ab30d65746d126855a4dcd2fc6ae"
+  },
+  {
+   "i": 23,
+   "e": "EPOCH-0005",
+   "h": "2bb60e186ff4e8ee6562bd698176e36e8b82baec92134587791b523abc219c55"
+  },
+  {
+   "i": 24,
+   "e": "EPOCH-0005",
+   "h": "8b5b17fe285e8fdf6b54e4a558b48460fbdac60356f6d51738c8b24edb2e5d21"
+  },
+  {
+   "i": 25,
+   "e": "EPOCH-0005",
+   "h": "734fc939aa3326f8109863403032edc8096533b13f98930d07a354a60776ca93"
+  },
+  {
+   "i": 26,
+   "e": "EPOCH-0007",
+   "h": "b188dcc38bfe520d7225f01da230bc02a37c368de025ef49307356f43d13b5ed"
+  },
+  {
+   "i": 27,
+   "e": "EPOCH-0007",
+   "h": "753b49bf2a272be906d8752273c7a4df9c59ecb3ea914a279e7689b3a5563348"
+  },
+  {
+   "i": 28,
+   "e": "EPOCH-0007",
+   "h": "1d42e1ab7ac7c3cd4d277f67d32dec22e05f7e0e9c9b27fe52fe93c51a4ebc67"
+  },
+  {
+   "i": 29,
+   "e": "EPOCH-0007",
+   "h": "5156313f286b1a64dcdb321f0e24b9ad3199487328341f1a13cbe3a9fcaa20c9"
+  },
+  {
+   "i": 30,
+   "e": "EPOCH-0008",
+   "h": "7fd3d8a8465345cf2e10c36fa39c98eed4b206328370d31c70e1af2ff78beb74"
+  },
+  {
+   "i": 31,
+   "e": "EPOCH-0008",
+   "h": "c4bfe321e4b737fd20130a37b758dfa6679645f1c36ba3e62f43feb2c8cb481b"
+  },
+  {
+   "i": 32,
+   "e": "EPOCH-0009",
+   "h": "621e5c8f4042632e7007ad51f009be899f23c362810a083f86f0c272d0f7becd"
+  },
+  {
+   "i": 33,
+   "e": "EPOCH-0009",
+   "h": "2c6932c7897e3c24dcf2ac9d562da11cff3e9e3e15d433779ba81da33890e1ed"
+  },
+  {
+   "i": 34,
+   "e": "EPOCH-0009",
+   "h": "172edb1ef16733212885edf32d2c56f4991bfc7fd6771989c0c7aa2bbe0f03a2"
+  },
+  {
+   "i": 35,
+   "e": "EPOCH-0009",
+   "h": "6c127452a7b0226a6ff30c0af079964878f483e4d6dd4a2c9a47f3314fa6370a"
+  },
+  {
+   "i": 36,
+   "e": "EPOCH-0009",
+   "h": "acd0d66f44d0963a90611a382b743be1c39f85319b5cc0e9d51d828b98384795"
+  },
+  {
+   "i": 37,
+   "e": "EPOCH-0010",
+   "h": "5a3697b1f0f211972ada321d0f3cf36824824b0c2bad3edf74152d022cbe29f7"
+  },
+  {
+   "i": 38,
+   "e": "EPOCH-0010",
+   "h": "579ed0290629ff595830313b1cf4770df1d7cc171ea4c3f66f1b8e1e736ccf0e"
+  },
+  {
+   "i": 39,
+   "e": "EPOCH-0010",
+   "h": "ba500ebbb78bd98f8f2f3ae7fea7a75c93e9a3bf8328c87b8b5c6157b772b749"
+  },
+  {
+   "i": 40,
+   "e": "EPOCH-0010",
+   "h": "f9331cee439d62dc6007bd040efa04c6e9c3accfc52cf00ba01704538771681b"
+  },
+  {
+   "i": 41,
+   "e": "EPOCH-0010",
+   "h": "9172727be00638fe6a06f5b4a529294ffdd0e747ee1a9ff594a6b2d7bd7d076a"
+  },
+  {
+   "i": 42,
+   "e": "EPOCH-0010",
+   "h": "f3258b3e84cbd3914248a10555397707f9d8f65d6ab14507dec3d4d980ae1c20"
+  },
+  {
+   "i": 43,
+   "e": "EPOCH-0010",
+   "h": "fddc10515e1e7cfa830881c217a2af352963227e3f6eeb48a02021444b788987"
+  },
+  {
+   "i": 44,
+   "e": "EPOCH-0010",
+   "h": "254a9abd0a3b25ae669ab43ef8e397f193671000cc5cfc835870fea186188481"
+  },
+  {
+   "i": 45,
+   "e": "EPOCH-0010",
+   "h": "37c8ebb3b4840b7cdb2d084b0d635a6c4e88e412547e2af85b18bc8111259489"
+  },
+  {
+   "i": 46,
+   "e": "EPOCH-0010",
+   "h": "ce4435d258f19da42a03ac7943afc57145011034f92d318ae00b616064af7297"
+  },
+  {
+   "i": 47,
+   "e": "EPOCH-0010",
+   "h": "3d46c01bba8873f37014558125f56d4ef539b99d02eba3fe7ab675a82bc83ac6"
+  },
+  {
+   "i": 48,
+   "e": "EPOCH-0010",
+   "h": "06567ea7eb5985c8a9396a916a892cdc76770223296743ea5bde69804db44544"
+  },
+  {
+   "i": 49,
+   "e": "EPOCH-0011",
+   "h": "a45a0e14166e972e62ce86fea0e6e011a4861bedbcb2069b9b2c5650adfe892d"
+  },
+  {
+   "i": 50,
+   "e": "EPOCH-0013",
+   "h": "db6a3c2a6e585dbbc31e856c730ab97dccbbbe773dc3fb11f543d85331c68c7b"
+  },
+  {
+   "i": 51,
+   "e": "EPOCH-0014",
+   "h": "06e002882672f72afcbc67d754339f5ab7a47d762d15be4ad349a26c6d87d0fd"
+  },
+  {
+   "i": 52,
+   "e": "EPOCH-0014",
+   "h": "2589271bbb6106830a8068a06f390027dc2c5e295db70377329c1d3b70a37b55"
+  },
+  {
+   "i": 53,
+   "e": "EPOCH-0014",
+   "h": "a85fbd4ee30ebd6d3cef1b83dee8e91000aba882029b28bba11ee4d461fe6941"
+  },
+  {
+   "i": 54,
+   "e": "EPOCH-0015",
+   "h": "aeb8536ba6035fecd51edea06a7c2d56d6b11a333af41b796d10a7f6b74b380e"
+  },
+  {
+   "i": 55,
+   "e": "EPOCH-0015",
+   "h": "1f6e6db2fcabb89c3f0305041208b604313e8277fc52675171e9fa99f66cebb9"
+  },
+  {
+   "i": 56,
+   "e": "EPOCH-0015",
+   "h": "f7452ba6292c2fdea5d771fe32ab0f2b6e9800a0a4627c58e49db6484d5dcbfd"
+  },
+  {
+   "i": 57,
+   "e": "EPOCH-0016",
+   "h": "5aac1d78978abe094e45ebfa60e6948df5e2d4372a33db52ecd5bcb36ee3a96a"
+  },
+  {
+   "i": 58,
+   "e": "EPOCH-0016",
+   "h": "26ec00a929ab1a5837e1b4b766cffaf7a9d35deb643039f1f01dd3e52a222be5"
+  },
+  {
+   "i": 59,
+   "e": "EPOCH-0016",
+   "h": "a1d25d2717bcaf7b8756465bc10eedc0dd5308ba60be4421702d2e226b33f8d4"
+  },
+  {
+   "i": 60,
+   "e": "EPOCH-0017",
+   "h": "dc4dc2a85b2c69605167d7fa108aebc07d774863fd316d0445a7247879e5bc1e"
+  },
+  {
+   "i": 61,
+   "e": "EPOCH-0017",
+   "h": "4d6a28902b3cdc279702dcd4c2426059a93660e635b23c7bc4c999a4d36f40cf"
+  },
+  {
+   "i": 62,
+   "e": "EPOCH-0017",
+   "h": "4dd7dd74574fc8bfec605cb9a417a39192aa672dd4d3681115591848eeb6adf1"
+  },
+  {
+   "i": 63,
+   "e": "EPOCH-0018",
+   "h": "5a33e77d101cbeff3e79229e412bf9c88be694d0ea62375dce5cdc63ad58f026"
+  },
+  {
+   "i": 64,
+   "e": "EPOCH-0018",
+   "h": "5dc5d92a36d521d997567925ea9617b16b5aed8afb8cf667f94e2d16380f5ccf"
+  },
+  {
+   "i": 65,
+   "e": "EPOCH-0018",
+   "h": "eb27694d70ca58cc17ed6d138c7d766ea77c1577041447165c5e2c2ad7aa9945"
+  },
+  {
+   "i": 66,
+   "e": "EPOCH-0019",
+   "h": "ba69c94a66f93dea768b12eac0836840f2a163b9c83d5757f2413e65b756d3c8"
+  },
+  {
+   "i": 67,
+   "e": "EPOCH-0019",
+   "h": "003273ae0323b6dce214e05832ef685a30701c301b75fb70e08493b3500152cb"
+  },
+  {
+   "i": 68,
+   "e": "EPOCH-0019",
+   "h": "51d7685aadb4fbbca402587bc389ab07073f2f217740b5d9d625f0f116da9cd4"
+  },
+  {
+   "i": 69,
+   "e": "EPOCH-0021",
+   "h": "738a220a4d315b78ecb9670fcf6ef383573a4bc2dd3ea34466e86eb6ef579b84"
+  },
+  {
+   "i": 70,
+   "e": "EPOCH-0021",
+   "h": "40d2c959064a24b04e7ec061206d66d0df750cb033f5bc6ab9d42fd0e0546f26"
+  },
+  {
+   "i": 71,
+   "e": "EPOCH-0021",
+   "h": "7f3f01872c081297bc3ecf59ffc5ffaa6debab191488c1fc427a98be45c36809"
+  },
+  {
+   "i": 72,
+   "e": "EPOCH-0021",
+   "h": "523a759b0abdcf758448b849381522bb43a2928c677f5b9ff81b4f06fbac2113"
+  },
+  {
+   "i": 73,
+   "e": "EPOCH-BAT-p1",
+   "h": "f8661faa20e515f4759138df8bcdf07a31103ee2915d24606e45ca476d891841"
+  },
+  {
+   "i": 74,
+   "e": "EPOCH-BAT-p1",
+   "h": "d8c981382b889a1f151403b51dbca39760e5610254ad420dd32d43c460d3bda6"
+  },
+  {
+   "i": 75,
+   "e": "EPOCH-BAT-p1",
+   "h": "9bdd46b566b30144a1e36573e5fccaaf5933ae4f4364d8620b59737439138a54"
+  },
+  {
+   "i": 76,
+   "e": "EPOCH-BAT-p2",
+   "h": "d632f0510c65f28bf2d3f813597559933deb2a4ada3cb319f9046e09c15b90ad"
+  },
+  {
+   "i": 77,
+   "e": "EPOCH-BAT-p2",
+   "h": "d6acae73707cf3d5efdcd6c242f046c5bd432c802022339ad6fdbe87b80fcb7e"
+  },
+  {
+   "i": 78,
+   "e": "EPOCH-BAT-p2",
+   "h": "bd5c211cf967ab4d3d17c59c15b7009ad75cc25451743ff69c8494eec00df9ab"
+  },
+  {
+   "i": 79,
+   "e": "EPOCH-LIVE-1",
+   "h": "c91d4c58e874b309e5c715c870eb6ff0d420c9baa26c0a8545b9e011f3e93a2a"
+  },
+  {
+   "i": 80,
+   "e": "EPOCH-LIVE-1",
+   "h": "9ecc3cf04debf573cd7ca46eef5500e2880670dd5fbec82d28edeea7f50afc27"
+  },
+  {
+   "i": 81,
+   "e": "EPOCH-LIVE-1",
+   "h": "e4e01e18fac88a22d7a9e304e67f421ae2d4a7f90a83b451bd10ab58bd536a4b"
+  },
+  {
+   "i": 82,
+   "e": "EPOCH-LIVE-1",
+   "h": "26c7749ae9b7b7be55e6db4db097b97c91c44e0d1f87ec82c81879e2bbc277ce"
+  },
+  {
+   "i": 83,
+   "e": "EPOCH-LIVE-1",
+   "h": "6a68e891f1fe21ea70d716a6bfb642c1151492eabfc4ac2085c8f5abf0aa0e17"
+  },
+  {
+   "i": 84,
+   "e": "EPOCH-LIVE-1",
+   "h": "2ea79e0d3269ef334b9e1d5161844abc540c2f4bbfab45d1d071825ddca900b3"
+  },
+  {
+   "i": 85,
+   "e": "EPOCH-LIVE-1",
+   "h": "ea374adb7245a6a478cbbb74ccc16b9039231ac31fa9e1c80779f812fabf1bbf"
+  },
+  {
+   "i": 86,
+   "e": "EPOCH-LIVE-1",
+   "h": "e1f4fec03df3429f75d81d620c0672dcd1e6ad3457700c231864a3422e21fd61"
+  },
+  {
+   "i": 87,
+   "e": "EPOCH-LIVE-1",
+   "h": "36bc121908d40ff92fb2c430de22cd7a5a3ef87779ec09231b18bbfd9bed4fa5"
+  },
+  {
+   "i": 88,
+   "e": "EPOCH-LIVE-1",
+   "h": "bee0f29b8ba27d98feae35a5bc29405940ed8d6a1e12da44666253e204a3542f"
+  },
+  {
+   "i": 89,
+   "e": "EPOCH-LIVE-1",
+   "h": "82561bef2de8051b1993d98b6235a5c4cafd52079680e6cca912af0e3c173608"
+  },
+  {
+   "i": 90,
+   "e": "EPOCH-LIVE-1",
+   "h": "52b81ac4b7134d2b577e244e10e8c4ab4f221d7a3f9e8785dc280fd30eebb25a"
+  },
+  {
+   "i": 91,
+   "e": "EPOCH-LIVE-1",
+   "h": "d23318f6018218c5b1fe329f1d41ec9ee44ee3c27c3675ed07595cb37a74f8b8"
+  },
+  {
+   "i": 92,
+   "e": "EPOCH-LIVE-1",
+   "h": "2c6c7dd1ee5a1b1d8822a208371a0ce133af0badfdb9b89be408a4890f611bd7"
+  },
+  {
+   "i": 93,
+   "e": "EPOCH-LIVE-1",
+   "h": "10f09ae58d9fbbd0974b0c4ad190eddb2cebc036f376afda0ea05a29878992b4"
+  },
+  {
+   "i": 94,
+   "e": "EPOCH-LIVE-1",
+   "h": "40bd31d77973cddcd769e9a9f143a7dae863bc5c7db14d8ef150cbc8833c0a1b"
+  },
+  {
+   "i": 95,
+   "e": "EPOCH-LIVE-1",
+   "h": "60ede39b194f7100fcca76647c4e81b531805a5c41d9f94c487b574bbc5b09e6"
+  },
+  {
+   "i": 96,
+   "e": "EPOCH-LIVE-1",
+   "h": "c7ef0ba304aaabab4f40fa8cd189909d4dc513a454d68ba3149f54051d94da1a"
+  },
+  {
+   "i": 97,
+   "e": "EPOCH-LIVE-1",
+   "h": "5aa7f9a876e699ab208e02047ab349743d56abb2bde0223548191416c457c73b"
+  },
+  {
+   "i": 98,
+   "e": "EPOCH-LIVE-1",
+   "h": "5d19dcf193af62854df241cdecfef2c02ae5d69ac1363b1bb4a9518ba365eed2"
+  },
+  {
+   "i": 99,
+   "e": "EPOCH-LIVE-1",
+   "h": "7b18a984f6387be4df3991ffa5843674fcfe7c18f89eda5fc75c206b416b10fd"
+  },
+  {
+   "i": 100,
+   "e": "EPOCH-LIVE-1",
+   "h": "8b237b2b0647a13da062b35287b898a2be2a15571a63a432c147db37149970e7"
+  },
+  {
+   "i": 101,
+   "e": "EPOCH-LIVE-1",
+   "h": "4ee4186c913ceb6d69105588de6f4d2aefa4c2cafd90ca74e92a5a266cccb3c1"
+  },
+  {
+   "i": 102,
+   "e": "EPOCH-LIVE-1",
+   "h": "a48a46b643588d63a3b1eed10354d8fe775a052a35865ffdb4e1095867a3e6de"
+  },
+  {
+   "i": 103,
+   "e": "EPOCH-LIVE-1",
+   "h": "38d30ce9f39ef029ddedbbd2832847f1f31dfd344b170344f3c02cb1e1b378f3"
+  },
+  {
+   "i": 104,
+   "e": "EPOCH-LIVE-1",
+   "h": "2d5d458b7b5c9e169fb1ec37745cff3dcbdee7fc57aa3469154e2b19b4605a0a"
+  },
+  {
+   "i": 105,
+   "e": "EPOCH-LIVE-1",
+   "h": "484a59c55381766435922848777101018887a56a2d33031091ef9ca60e1086c5"
+  },
+  {
+   "i": 106,
+   "e": "EPOCH-LIVE-1",
+   "h": "8468194ac4466001bd7fa966277bd552fe995c74794384a2ee09e1678da0eeda"
+  },
+  {
+   "i": 107,
+   "e": "EPOCH-LIVE-1",
+   "h": "78be716b2fa7aa1238dedc79a7d296e4ef09e37da38becbe70f09a256d426e81"
+  },
+  {
+   "i": 108,
+   "e": "EPOCH-LIVE-1",
+   "h": "f09d38024320257fb081122134478dffa06c9c3e47a4ea8e7ea673145232c5d6"
+  },
+  {
+   "i": 109,
+   "e": "EPOCH-LIVE-1",
+   "h": "85a2875c25c4375283ab25ece20265a4259b336936c87c4ef591efc1d622ee79"
+  },
+  {
+   "i": 110,
+   "e": "EPOCH-LIVE-1",
+   "h": "8179e07dc464987bcc9b84de04cd67292bd3453cf973ec944c4f1444602d0f1b"
+  },
+  {
+   "i": 111,
+   "e": "EPOCH-LIVE-1",
+   "h": "04dd6cb47014a173f446e96e37900ad48296240c986a20fe2735ada857690206"
+  },
+  {
+   "i": 112,
+   "e": "EPOCH-LIVE-1",
+   "h": "6e3919d3d422899f1e4398187d54fa50be0ee7ccacc69eeed0a0db4c2250c1ce"
+  },
+  {
+   "i": 113,
+   "e": "EPOCH-LIVE-1",
+   "h": "7f39c398e57d96a91f8c98e95bbf9dc9d52c5833f44aed6441f0d395abf15050"
+  },
+  {
+   "i": 114,
+   "e": "EPOCH-LIVE-1",
+   "h": "1ee7e35a41a5e09e68daf0ed722a233622e4c4f4c746c8358e7ea4930ed60f78"
+  },
+  {
+   "i": 115,
+   "e": "EPOCH-LIVE-1",
+   "h": "5e9d687ae12d162b663e12078abfd6468878ffe503fd7788b861fd06a094d3b3"
+  },
+  {
+   "i": 116,
+   "e": "EPOCH-LIVE-1",
+   "h": "76e324e51ad12051dd09d25947b6f5c21a0310e92ba8061c9c90e8fc7e815116"
+  },
+  {
+   "i": 117,
+   "e": "EPOCH-LIVE-1",
+   "h": "2d857e29ea0435a45cb1f3ef52e053be5e5aa570720b893b631e12c958f6cd38"
+  },
+  {
+   "i": 118,
+   "e": "EPOCH-LIVE-1",
+   "h": "02059d48052e9106ddaeed18e26411212a078414e1a585de4e77886c4b8c452a"
+  },
+  {
+   "i": 119,
+   "e": "EPOCH-LIVE-1",
+   "h": "1f1f9e6c33e4e11b928fcd232edbbff7dad4ffa1e238f25eb2024ae1cac8b98f"
+  },
+  {
+   "i": 120,
+   "e": "EPOCH-LIVE-1",
+   "h": "cc4831c46605feb6cd7efe76f42246b3e9e6deaa1cf8075e0b9bf439ca2acbbd"
+  },
+  {
+   "i": 121,
+   "e": "EPOCH-LIVE-1",
+   "h": "65d47d1658f097dcf40d45c5837e36ed0afddaf68c5db9b0de124dadb2f40f81"
+  },
+  {
+   "i": 122,
+   "e": "EPOCH-LIVE-1",
+   "h": "bbaaba4d3fe02973c6f0fc53f8f83865f7a3b07721ccd48cc6c5077217cf5aac"
+  },
+  {
+   "i": 123,
+   "e": "EPOCH-LIVE-1",
+   "h": "129858b5629ceb55b006f9a1b1410e52fa89e8f409cd3a6ad20525d264241667"
+  },
+  {
+   "i": 124,
+   "e": "EPOCH-LIVE-1",
+   "h": "6f565386d1521fa72fa9a1d77e37b7d824c7261b61e8d1aae9e80f4d96843b86"
+  },
+  {
+   "i": 125,
+   "e": "EPOCH-LIVE-1",
+   "h": "14fc579a08fa161a2942347b6630a28f21274109ffa28561c970eb9afab92a34"
+  },
+  {
+   "i": 126,
+   "e": "EPOCH-LIVE-1",
+   "h": "e42183ec85682193a6ea3557ebec946bbddb00b9727a910815e473dea998958c"
+  },
+  {
+   "i": 127,
+   "e": "EPOCH-LIVE-1",
+   "h": "15d2e45601645a3f216a80e0de82cbd6563dcf503bfc829a60c0e937f3b451c1"
+  },
+  {
+   "i": 128,
+   "e": "EPOCH-LIVE-1",
+   "h": "38d785aee91fdf950b435a489c07c1f047d9800155aa0a332e77e30bf5957c97"
+  },
+  {
+   "i": 129,
+   "e": "EPOCH-LIVE-1",
+   "h": "316e0c1bce4ca496f5ae2401968716b75dab5271549c3afadfc79d092a0f5502"
+  },
+  {
+   "i": 130,
+   "e": "EPOCH-LIVE-1",
+   "h": "15b6b9defbc91ea7b4c1656eddf130eb98f9ac89a717404be62df2685cc19073"
+  },
+  {
+   "i": 131,
+   "e": "EPOCH-LIVE-1",
+   "h": "6329daf04dd9fa7d6c30cf1441842e9387a0d4163fb64ee8631a249674b96884"
+  },
+  {
+   "i": 132,
+   "e": "EPOCH-LIVE-1",
+   "h": "1269199383b9c4273de955c702c16ca3e82ed87cd568ed605a667eeb59766d4a"
+  },
+  {
+   "i": 133,
+   "e": "EPOCH-LIVE-1",
+   "h": "f69b376b94fd774f294d0b974adbd65932a19897bf76ea7ab726577a828de30c"
+  },
+  {
+   "i": 134,
+   "e": "EPOCH-LIVE-1",
+   "h": "82ad99e2d296f6505d69bd736eaa4f6eb8d087a5b720e06006775085b1021776"
+  },
+  {
+   "i": 135,
+   "e": "EPOCH-LIVE-1",
+   "h": "d01da9613e2223245679b98bef8d0ee31cdd2d773dcf4ff321b9a9a5edf9f12c"
+  },
+  {
+   "i": 136,
+   "e": "EPOCH-LIVE-1",
+   "h": "c8b96e1a903ae416611a855b5c0599502855c66dc7b48f8c7659a7edcfe23309"
+  },
+  {
+   "i": 137,
+   "e": "EPOCH-LIVE-1",
+   "h": "359ad387049eb7a227f5c8767398cc7d594c84ca651ca81b69c82449e72baf43"
+  },
+  {
+   "i": 138,
+   "e": "EPOCH-LIVE-1",
+   "h": "3a24e14a9e0b54c79c77504df4730fc1764da2061f470942a7df1dac298e02c3"
+  },
+  {
+   "i": 139,
+   "e": "EPOCH-LIVE-1",
+   "h": "6949dd18e6d7a58af53a2e7dbb90e894215d5779725a71af39551d6f66121fb5"
+  },
+  {
+   "i": 140,
+   "e": "EPOCH-LIVE-1",
+   "h": "877121060d4d08985e414df3cdb3258cca26b89afe9e82239e00ec59e1c7fc08"
+  },
+  {
+   "i": 141,
+   "e": "EPOCH-LIVE-1",
+   "h": "efda6e22035e664c04273848e3aada64d8d2de7377d6a4c64d000288015ef8b9"
+  },
+  {
+   "i": 142,
+   "e": "EPOCH-LIVE-1",
+   "h": "fdab09d99c23fb5c4ac624ff3183361e9220b54bb72ce445e207728deda6fba1"
+  },
+  {
+   "i": 143,
+   "e": "EPOCH-LIVE-1",
+   "h": "b0d8940bedf287be773e9d05a6b54ebaf5fe47508e9a1e7bac90389ed6f18c87"
+  },
+  {
+   "i": 144,
+   "e": "EPOCH-LIVE-1",
+   "h": "fa18a8ba7dee174d7c029fca7000f55913e956a6bd9aa9b675e1ba987248295a"
+  },
+  {
+   "i": 145,
+   "e": "EPOCH-LIVE-1",
+   "h": "a8f9d72dae294b5c26d7249a561d3828aad680b9823799c982e690dda4f993c6"
+  },
+  {
+   "i": 146,
+   "e": "EPOCH-LIVE-1",
+   "h": "83ee46df5a46a48364baa8225d1890bc3df7ace84ff80fb6d021ac2e9d1dfd85"
+  },
+  {
+   "i": 147,
+   "e": "EPOCH-LIVE-1",
+   "h": "076ab35a23b42badd4d4121534454d4636a8a64deaf2798109cc66f269a0e9f3"
+  },
+  {
+   "i": 148,
+   "e": "EPOCH-LIVE-1",
+   "h": "d6615efad59747781d187241f4f750c32bb8267940148086c28b03b726a6de91"
+  },
+  {
+   "i": 149,
+   "e": "EPOCH-LIVE-1",
+   "h": "3c6ee2d957d504185f222300f4f1594df88b3935b6e69c537a093ab4d71672bd"
+  },
+  {
+   "i": 150,
+   "e": "EPOCH-LIVE-1",
+   "h": "e7468e8a41a659b277a395538b1ddee4ec323d8bc5fc5251fcf7a3c1c75d5a2e"
+  },
+  {
+   "i": 151,
+   "e": "EPOCH-LIVE-1",
+   "h": "2af3e1f1fbdd38f9129e0f3d3d6f42895c49bd30c9cf0015aa71f072d93cb019"
+  },
+  {
+   "i": 152,
+   "e": "EPOCH-LIVE-1",
+   "h": "21588da8613ed99e56d38562a2b8fea45efe5a2438e1059e467fd075ae56676b"
+  },
+  {
+   "i": 153,
+   "e": "EPOCH-LIVE-1",
+   "h": "663931e0ab3983b261511e13be8cc907a8656a41f4f9c662e029e26a2758b730"
+  },
+  {
+   "i": 154,
+   "e": "EPOCH-LIVE-1",
+   "h": "83e92b39b626fcd25b7c8e4e98754257f0e7f818861cfd1164e8f36d60e7b753"
+  },
+  {
+   "i": 155,
+   "e": "EPOCH-LIVE-1",
+   "h": "d7da5e8e9c541e1a9710a1f229fbb088fda30ac54af2dcbf587628d2cddeadbd"
+  },
+  {
+   "i": 156,
+   "e": "EPOCH-LIVE-1",
+   "h": "054b9e2f592ef969d746eabafe88e1ec9e3e9b2bea7a47c5da1269b3bd94d755"
+  },
+  {
+   "i": 157,
+   "e": "EPOCH-LIVE-1",
+   "h": "65cddba19edc518532c8a645089efa3f7b23bfebb4f69f820ff64e166860701d"
+  },
+  {
+   "i": 158,
+   "e": "EPOCH-LIVE-1",
+   "h": "6aae4b8cb1f64a69ff9a9fc097714966c801d7e8e465713fb1c9b9d018df018b"
+  },
+  {
+   "i": 159,
+   "e": "EPOCH-LIVE-1",
+   "h": "2e35cc885672e91c80120fa1d377435574236641048538d996fb1514b24aaf9c"
+  },
+  {
+   "i": 160,
+   "e": "EPOCH-LIVE-1",
+   "h": "5a00e6aeb2dfa33e752d62c72e9182c7636874e4b8e44b9126909045e5763070"
+  },
+  {
+   "i": 161,
+   "e": "EPOCH-LIVE-1",
+   "h": "dca1bbb55789e2d9d3a3ef487276b3c499c4385515953ad6d292e587360b28cd"
+  },
+  {
+   "i": 162,
+   "e": "EPOCH-LIVE-1",
+   "h": "af53f9df1fd5aaf3587d889f531b9f31b9f953dc7ba3ba4dc22c30b75c0dc66f"
+  },
+  {
+   "i": 163,
+   "e": "EPOCH-LIVE-1",
+   "h": "11fae725293e0673581903f19d95e986ae0cba1050e2ade436736fc3221e661b"
+  },
+  {
+   "i": 164,
+   "e": "EPOCH-LIVE-1",
+   "h": "82dadc491a9db43a70a6d779560b267205bf16cd2966f1f3a6237e43e0dce07c"
+  },
+  {
+   "i": 165,
+   "e": "EPOCH-LIVE-1",
+   "h": "1bdd2b2b8e13a6ecb479d65aba97257be3f1332d4a475fda0612b5180abbe190"
+  },
+  {
+   "i": 166,
+   "e": "EPOCH-LIVE-1",
+   "h": "2609311d344ca15a12b7fdbf89130995320ca2033b9329cf08b91cba9d67c9fa"
+  },
+  {
+   "i": 167,
+   "e": "EPOCH-LIVE-1",
+   "h": "2c6a15c9b61f256df8c89420ef3d979d6bc3e6356e0db2fff3287fb812881449"
+  },
+  {
+   "i": 168,
+   "e": "EPOCH-LIVE-1",
+   "h": "c4138bb3526281d597afd30e14fc883b4010d1a230c1b162a4b5a0a8c3bf73cd"
+  },
+  {
+   "i": 169,
+   "e": "EPOCH-LIVE-1",
+   "h": "14d9dea43944ced92de1d4be20ad20496b0a5fe1261bf2498648b3e8b26034be"
+  },
+  {
+   "i": 170,
+   "e": "EPOCH-LIVE-1",
+   "h": "476746d02b08540f6104613cd97bf395ff15b75d0d9a5c1df7a8b0f156f2dc41"
+  },
+  {
+   "i": 171,
+   "e": "EPOCH-LIVE-1",
+   "h": "72abd355f5d93d322b5eaaa02a4745464da9e0823904d046e7619d74c68243c4"
+  },
+  {
+   "i": 172,
+   "e": "EPOCH-LIVE-1",
+   "h": "bbc0cb1c594b57219fdea847a386acd3f51177b2431f03298d0477d8bb412fec"
+  },
+  {
+   "i": 173,
+   "e": "EPOCH-LIVE-1",
+   "h": "5c4bfdc56d708898337997d1eec3c23d96a86f74bfdd6a215ebea3b3f9c86ee6"
+  },
+  {
+   "i": 174,
+   "e": "EPOCH-LIVE-1",
+   "h": "c47f69bed0f25f0693573ffcc9bf4c7c91bbbbc7953babb5dc0d321dc8ebef3c"
+  },
+  {
+   "i": 175,
+   "e": "EPOCH-LIVE-1",
+   "h": "cba48339fcc4a239761302b76ce48479a4fea4bb536100a392d2d7a2725cb331"
+  },
+  {
+   "i": 176,
+   "e": "EPOCH-LIVE-1",
+   "h": "1af345d839559b78e4c3f4b3873cce7e007aade3bead4c1af2236aa9b1a0677a"
+  },
+  {
+   "i": 177,
+   "e": "EPOCH-LIVE-1",
+   "h": "93dfd197a0e5200ab15da8f789d39822acf18a9d2664d17c9921c82e4d5c622c"
+  },
+  {
+   "i": 178,
+   "e": "EPOCH-LIVE-1",
+   "h": "31bbedca28b2e7685361a326ab847dfc3459aded3fd5b5b807a3613ee044365a"
+  },
+  {
+   "i": 179,
+   "e": "EPOCH-LIVE-1",
+   "h": "abe46a2cf1ed97a1f6abea08dc192410b5b674dfb1e8d77c23ca27d028d486ce"
+  },
+  {
+   "i": 180,
+   "e": "EPOCH-LIVE-1",
+   "h": "84e4482a8865289fe1e0e573b1de11d7238b88a10dbe24ca7e7580a59573d31f"
+  },
+  {
+   "i": 181,
+   "e": "EPOCH-LIVE-1",
+   "h": "c1c66058689ed3d16206f780907f4a796647309c1ede764f46e15c43fe64957d"
+  },
+  {
+   "i": 182,
+   "e": "EPOCH-LIVE-1",
+   "h": "dead40a8a8bf9e133cbf87741f6a6c5e5b9e02adaf5eb0f4b7b63897e9ece288"
+  },
+  {
+   "i": 183,
+   "e": "EPOCH-LIVE-1",
+   "h": "19c235aaa19f288331645137b1573159b9f46c48f205acf0c3e546fe489e65bd"
+  },
+  {
+   "i": 184,
+   "e": "EPOCH-LIVE-1",
+   "h": "60a1d1019c926e599e8f35c410dbf7e96cb6b79403144e39fe1d8ec69ecc70e8"
+  },
+  {
+   "i": 185,
+   "e": "EPOCH-LIVE-1",
+   "h": "4b39d77b144fc55d8f341f343311ae5d63612baff6659f52c95d0f1eb012f37b"
+  },
+  {
+   "i": 186,
+   "e": "EPOCH-LIVE-1",
+   "h": "eea8d17ff5de52a2a7fe5edd43866643d5d392144af755f69252a3808da2f189"
+  },
+  {
+   "i": 187,
+   "e": "EPOCH-LIVE-1",
+   "h": "98db1e0a4e8b650139419d6cfcd88727d2712fdbfe823191dfce63f8f2a15be3"
+  },
+  {
+   "i": 188,
+   "e": "EPOCH-LIVE-1",
+   "h": "165fcd491270945bc22110b6588d6c56ee3107f95b25aba03f2b39ea6888afdf"
+  },
+  {
+   "i": 189,
+   "e": "EPOCH-LIVE-1",
+   "h": "850c1f4522632140296465d232e62f575a9d60bb3054458c8467e64f5950a1f7"
+  },
+  {
+   "i": 190,
+   "e": "EPOCH-LIVE-1",
+   "h": "edd5ef0cd8a3eae9f4337f37223703bf98ba5d241f8de9da65c2ed8103ce5028"
+  },
+  {
+   "i": 191,
+   "e": "EPOCH-LIVE-1",
+   "h": "002e06c417b27cbcbb3bf920d93268a33e094a34c0a12fc1b46e7cae0de61084"
+  },
+  {
+   "i": 192,
+   "e": "EPOCH-LIVE-1",
+   "h": "4e40f5bc99408076cc898626302be29799682226b688d3e9483cf3bd63c8f8c5"
+  },
+  {
+   "i": 193,
+   "e": "EPOCH-LIVE-1",
+   "h": "b51cc5d2401ded8abd940f15e96e92737c229d5a17dbac4442c0ee3e5309fcba"
+  },
+  {
+   "i": 194,
+   "e": "EPOCH-LIVE-1",
+   "h": "e9ada2ef003557bd301542e01458b66f2aa236fbb44de1e0d38fcb84d7464ca9"
+  },
+  {
+   "i": 195,
+   "e": "EPOCH-LIVE-1",
+   "h": "4c64854344cea7df845279c20d9f875be06c1d550eebbd2a160101d26d970d3d"
+  },
+  {
+   "i": 196,
+   "e": "EPOCH-LIVE-1",
+   "h": "f35cfe479b5bcefd10fd400365080d5f8b807e9360d6be211dac508dc66883b2"
+  },
+  {
+   "i": 197,
+   "e": "EPOCH-LIVE-1",
+   "h": "33a3b4ade9c3ae67970c00cc980d6bc44b5b4969a93f2ba919ea46fb135a922b"
+  },
+  {
+   "i": 198,
+   "e": "EPOCH-LIVE-1",
+   "h": "c451c5a5a9d99298f31cd59b73c986b58e9c77c7e4db7da3e5bd3b665c5c7022"
+  },
+  {
+   "i": 199,
+   "e": "EPOCH-LIVE-1",
+   "h": "551808a907427ebf6c7dae0bf26734e07978b7229e42aa8118c022acaf4c56de"
+  },
+  {
+   "i": 200,
+   "e": "EPOCH-LIVE-1",
+   "h": "fb5a4b9e5af01eb137787208c5c5604e1f10a632e0d92cc55e13a61c9930cd50"
+  },
+  {
+   "i": 201,
+   "e": "EPOCH-LIVE-1",
+   "h": "5df71a027a7073296ff3805acee26409a026dfffb98d3d12c3de50b167cf6b16"
+  },
+  {
+   "i": 202,
+   "e": "EPOCH-LIVE-1",
+   "h": "3928bbef402e5121731ef694b9883fd22b610e0cfce1b426fa76af31156fc3fe"
+  },
+  {
+   "i": 203,
+   "e": "EPOCH-LIVE-1",
+   "h": "32717b5ec24b8cfe6a6203e2860c06dec9ddec16097231e090876a0fac8362e9"
+  },
+  {
+   "i": 204,
+   "e": "EPOCH-LIVE-1",
+   "h": "4b475dc38fe7e07a5733513dc38e5c984532f1bd8a7ba953d1f2d32cca421784"
+  },
+  {
+   "i": 205,
+   "e": "EPOCH-LIVE-1",
+   "h": "a1bc37c2d514e9f041afcc698ed31df2d2e741897ede56254f3c06b33c05e8d9"
+  },
+  {
+   "i": 206,
+   "e": "EPOCH-LIVE-1",
+   "h": "09aa23e0f368f6e7fc126515c2da41222bf07780e010a33daca5ba4c04dbee6a"
+  },
+  {
+   "i": 207,
+   "e": "EPOCH-LIVE-1",
+   "h": "5b9505e41c987557981e6b5d8d2c6d0f883bb34aabd4cb653c75ad438c7385e4"
+  },
+  {
+   "i": 208,
+   "e": "EPOCH-LIVE-1",
+   "h": "5d6fb03ef737fd9097ad265c1615c2614816669210c3599109117733a9fb34eb"
+  },
+  {
+   "i": 209,
+   "e": "EPOCH-LIVE-1",
+   "h": "09c2ab11f6638849921740b564cfa2dc62632e745a42851db723ddc43e27a732"
+  },
+  {
+   "i": 210,
+   "e": "EPOCH-LIVE-1",
+   "h": "fadcababb600d2cbdad907eeeb493f7b89da1bd06fc6e845610d10349f4ca450"
+  },
+  {
+   "i": 211,
+   "e": "EPOCH-LIVE-1",
+   "h": "5b42ccd74425befa58acc59be516f9f50f124bca854496775248b26594f8a63e"
+  },
+  {
+   "i": 212,
+   "e": "EPOCH-LIVE-1",
+   "h": "6dc9c3f3b832443035b5a91b2e1cd5ea5d902909d2ce8dfa5a217c51a0228cc6"
+  },
+  {
+   "i": 213,
+   "e": "EPOCH-LIVE-1",
+   "h": "99d42a7f9aab9e7561aac3953b4b89e71858876cdd37e064d3feb7d2dd368be2"
+  },
+  {
+   "i": 214,
+   "e": "EPOCH-LIVE-1",
+   "h": "a10d991a80ced543d74b765749221af22eff9706b36302a8d430c7e5ed3635b0"
+  },
+  {
+   "i": 215,
+   "e": "EPOCH-LIVE-1",
+   "h": "d8cfef8f539776cec9058f4de542a8f96947620f793e694129a47f01ccafef86"
+  },
+  {
+   "i": 216,
+   "e": "EPOCH-LIVE-1",
+   "h": "da2734dd1362729c6f8a9fa937a76e6979959a4e02a7d0f63a56bef1dec95d61"
+  },
+  {
+   "i": 217,
+   "e": "EPOCH-LIVE-1",
+   "h": "cbca575fee3593f7d55b27b0f5142c0b716d843dae09a689d8f2e52d223a5b51"
+  },
+  {
+   "i": 218,
+   "e": "EPOCH-LIVE-1",
+   "h": "1d1f5e609dd9a17d78d1d501dac9d6264e3239e1182a778e627254ee7781c086"
+  },
+  {
+   "i": 219,
+   "e": "EPOCH-LIVE-1",
+   "h": "56f7700e276980787180069a3dccdb5f8afd2724121b7425addbd756416f5d3c"
+  },
+  {
+   "i": 220,
+   "e": "EPOCH-LIVE-1",
+   "h": "55daa0e0bd34913f77d0b29aa21f75fdebc9b729e5f0b1aabb84f7bc694b9ad3"
+  },
+  {
+   "i": 221,
+   "e": "EPOCH-LIVE-1",
+   "h": "93e1f23499fad916954550a67ca44923a077c5cad0bdeb43b39b074e600ff50c"
+  },
+  {
+   "i": 222,
+   "e": "EPOCH-LIVE-1",
+   "h": "f8a9fa15a83efffd73f3acfed2ff20ab2fa8be3de15de2f3b1ebdd3c1b4f76fd"
+  },
+  {
+   "i": 223,
+   "e": "EPOCH-LIVE-1",
+   "h": "7cca598f77d38ad3cca23184f2414e48fb73ff207deaa4bb25b15f6cb04f66dc"
+  },
+  {
+   "i": 224,
+   "e": "EPOCH-LIVE-1",
+   "h": "72b3b06337e143d26636f1514143744a88b6b12298a412450367268265ce75ba"
+  },
+  {
+   "i": 225,
+   "e": "EPOCH-LIVE-1",
+   "h": "23b641e60c37a9b0943321d5b73c1e13cbc3c5c14edcdfa10d365de015e459a9"
+  },
+  {
+   "i": 226,
+   "e": "EPOCH-LIVE-1",
+   "h": "c6dd95f4ac7c411616508e8eab14f0eee6e4f6cca57076cb1c4cbd7da853f03f"
+  },
+  {
+   "i": 227,
+   "e": "EPOCH-LIVE-1",
+   "h": "1629e52f71fb7f68e84b62390ab4a388951974a7c49ce98728316cad1af379b7"
+  },
+  {
+   "i": 228,
+   "e": "EPOCH-LIVE-1",
+   "h": "463b10b822b3ec2ea86dd3ef4c1cacd48cb3270896f7674e2f100776d7533c2e"
+  },
+  {
+   "i": 229,
+   "e": "EPOCH-LIVE-1",
+   "h": "ee5fb68b8d9323a1f85c84246ea0bde04f4e4f667626c04f1488c4688fc222f4"
+  },
+  {
+   "i": 230,
+   "e": "EPOCH-LIVE-1",
+   "h": "996301f0fe9c3e2183a797011efc176a4b0e0e4961ec8e18ad65b8dd4ff88381"
+  },
+  {
+   "i": 231,
+   "e": "EPOCH-LIVE-1",
+   "h": "28f87b09260760682e07034cce41daaa2dbe9291e143ec3ed6de26efc95f6f51"
+  },
+  {
+   "i": 232,
+   "e": "EPOCH-LIVE-1",
+   "h": "eaa1333532357a8f395d81e114b7d5df1feaeccf4cd4b5cced602eadb611f0f1"
+  },
+  {
+   "i": 233,
+   "e": "EPOCH-LIVE-1",
+   "h": "7f1908ec878f7f67154bc7a0e55e08c7f86951cdf49cf9408d3ad6456eef54d9"
+  },
+  {
+   "i": 234,
+   "e": "EPOCH-LIVE-1",
+   "h": "6b2088c3761ed2dbe0d3b6bbb12af3cd87f6c90908e50c6e8f1e14be193373b0"
+  },
+  {
+   "i": 235,
+   "e": "EPOCH-LIVE-1",
+   "h": "27c6a8374aff5b5d16f3e3680fbc6bed6ee62e49b3d07245890a06620f313a62"
+  },
+  {
+   "i": 236,
+   "e": "EPOCH-LIVE-1",
+   "h": "e2d1e56acc0fb14a94ebeff6624467287b664d76b6313a555a3ed776b9a06351"
+  },
+  {
+   "i": 237,
+   "e": "EPOCH-LIVE-1",
+   "h": "bc87d9281a657ff0d31ecf2a64dd5087f7e9457a9912d0fe6138fbeaa6374ae7"
+  },
+  {
+   "i": 238,
+   "e": "EPOCH-LIVE-1",
+   "h": "35d9ef729ffa5cf97726e72dde6903e1f7c3a9baf1d51f8012134fe77e6cd702"
+  },
+  {
+   "i": 239,
+   "e": "EPOCH-LIVE-1",
+   "h": "a1d2bb1eb8926b5b37f728bbf7a8514b03999524de75d645d9efe93d8c7dc813"
+  },
+  {
+   "i": 240,
+   "e": "EPOCH-LIVE-1",
+   "h": "80fc9b73d8ab297571cd64f12574f2d015f3ee503841a50f468b08655f224631"
+  },
+  {
+   "i": 241,
+   "e": "EPOCH-LIVE-1",
+   "h": "b6ad311b8b5a3ce0836b5be4a2a1b0b444b9de0e0786fadd0fbfd8896820f42c"
+  },
+  {
+   "i": 242,
+   "e": "EPOCH-LIVE-1",
+   "h": "10b156f0979b30450d50939eb08372c4857edca6be3db7efbd81fd38ef99e9eb"
+  },
+  {
+   "i": 243,
+   "e": "EPOCH-LIVE-1",
+   "h": "259bb24d205cd81bba997b68b667e4ac5b3d7cbe04c2bd34de2e23fb947c1dc9"
+  },
+  {
+   "i": 244,
+   "e": "EPOCH-LIVE-1",
+   "h": "c8c38e13e019b78a44cf7ae62daf3fbaa18baaaab189e349fca18d7109b1e87c"
+  },
+  {
+   "i": 245,
+   "e": "EPOCH-LIVE-1",
+   "h": "2bc9bd9cae5efed6b46b7a774984d0afb03443a28fa5469756f2d827ebd24623"
+  },
+  {
+   "i": 246,
+   "e": "EPOCH-LIVE-1",
+   "h": "3f6de3a84d2ce855b8149d8518a0e9d06d7ad266341f1c5bf52be32e5098cc10"
+  },
+  {
+   "i": 247,
+   "e": "EPOCH-LIVE-1",
+   "h": "27dd422bdd5e4e8dd80f91d3ff5bd856801f500eca91c88b101fcd9abff0b551"
+  },
+  {
+   "i": 248,
+   "e": "EPOCH-LIVE-1",
+   "h": "4349a90073a8bc1178af6cfd4287894a039e6793e17f3afee925438ff9a7aed2"
+  },
+  {
+   "i": 249,
+   "e": "EPOCH-LIVE-1",
+   "h": "4cb84d24971de18617a2f20ceb2c23e06a5bd69b5c89af8a6c5ff41a67523243"
+  },
+  {
+   "i": 250,
+   "e": "EPOCH-LIVE-1",
+   "h": "45c3d810c15b47182a5ac6747d16849b1c5c1b6d8b351ab5ef5895558710fa50"
+  },
+  {
+   "i": 251,
+   "e": "EPOCH-LIVE-1",
+   "h": "d23a00c3698b7cc19a70ad37e9d8f11d43f5356e8fce56c47835c9fb79abfe20"
+  },
+  {
+   "i": 252,
+   "e": "EPOCH-LIVE-1",
+   "h": "94589bdf07a8ebe5bced36f0f39482d8d4b3eab0a548d7595ece3bb84b4e0e6e"
+  },
+  {
+   "i": 253,
+   "e": "EPOCH-LIVE-1",
+   "h": "d942ac9df464783f9708a99b15326c41eca4204365a0d407742fe018f1755de7"
+  },
+  {
+   "i": 254,
+   "e": "EPOCH-LIVE-1",
+   "h": "46ff7fd9898783c82209d2062b5829ed13b62e67633e00e0b7294bef55aefde6"
+  },
+  {
+   "i": 255,
+   "e": "EPOCH-LIVE-1",
+   "h": "ec88c6b11f1895cad84f40f0fbc1caec71e3a579b8870a474fc604d359f53200"
+  },
+  {
+   "i": 256,
+   "e": "EPOCH-LIVE-1",
+   "h": "82f0b0daddfeb46bcb1a716f5591f3a9ed798b175d660a7b7a3768abe3d399f5"
+  },
+  {
+   "i": 257,
+   "e": "EPOCH-LIVE-1",
+   "h": "8d5d7104c41f9e7d97d1fe675f09ddf0ab4925cadbeabb492c5d1a7e49a4f081"
+  },
+  {
+   "i": 258,
+   "e": "EPOCH-LIVE-1",
+   "h": "d223f7f602e535f4b93da4c0a946c3ea4ce4beee8d9716c9421a954f8cecf17e"
+  },
+  {
+   "i": 259,
+   "e": "EPOCH-LIVE-1",
+   "h": "011eeb96c5f09bb7ae878e9d58350abec8ca5c7dca826e85125028d3fdd2fd36"
+  },
+  {
+   "i": 260,
+   "e": "EPOCH-LIVE-1",
+   "h": "79e80ec1084c21a2b8461fbe082d2dc2f860ad9b2c1e3125d527c81cafb107c1"
+  },
+  {
+   "i": 261,
+   "e": "EPOCH-LIVE-1",
+   "h": "8d011aee9448027ff1e4f347c3aa59ef69dd360ac7d2de9844bb1b5f5e041beb"
+  },
+  {
+   "i": 262,
+   "e": "EPOCH-LIVE-1",
+   "h": "b18c7ed40f7f0b500a5191aac7fb6304f66b929010e8027fc6686cecfbf2c252"
+  },
+  {
+   "i": 263,
+   "e": "EPOCH-LIVE-1",
+   "h": "43b139eb6433fb97cd4e7144a8e98299b9c5b9d1715b963f622d00c7a1838f81"
+  },
+  {
+   "i": 264,
+   "e": "EPOCH-LIVE-1",
+   "h": "c80ec71ab972b9674bebab5f87285e5d880bafb5bb1a6b1271c4a2235f2a81b1"
+  },
+  {
+   "i": 265,
+   "e": "EPOCH-LIVE-1",
+   "h": "b5a497951b2e354906b06238382d2ec8a964e02727f1db9a9564b99c2d0ff499"
+  },
+  {
+   "i": 266,
+   "e": "EPOCH-LIVE-1",
+   "h": "fc99a64544ac6f646bef0206a8f8997eacee5473499c0df07449322babc52cf8"
+  },
+  {
+   "i": 267,
+   "e": "EPOCH-LIVE-1",
+   "h": "e1398d9d7576218ee8a8c2fc7522a519f206c02b99faedbd7d6516308b219e3b"
+  },
+  {
+   "i": 268,
+   "e": "EPOCH-LIVE-1",
+   "h": "c9ed95ba1ce723d106e0dd06b0de16a0e31b6becf01bd38a736b6b20d6eb932d"
+  },
+  {
+   "i": 269,
+   "e": "EPOCH-LIVE-1",
+   "h": "00e76e2b3574f4d541523ee9c4f1890dea28054080726718f480da4510439c4a"
+  },
+  {
+   "i": 270,
+   "e": "EPOCH-LIVE-1",
+   "h": "bf19676f7e62210daa728b4b838def487430693ce97e5e97091783fe10050a5e"
+  },
+  {
+   "i": 271,
+   "e": "EPOCH-LIVE-1",
+   "h": "70b0302fbbd083451dbe064ea239848fb3f90bb9f53b19c7aec8344486d143c9"
+  },
+  {
+   "i": 272,
+   "e": "EPOCH-LIVE-1",
+   "h": "7ebb7d79d39a11a3a56bd188d4c7250fc7f34f9957cac1b6e81677a3eb70fe7a"
+  },
+  {
+   "i": 273,
+   "e": "EPOCH-LIVE-1",
+   "h": "893d86de9406323dff934244705a2317029fb114b54a0319f5808f621d0d820f"
+  },
+  {
+   "i": 274,
+   "e": "EPOCH-LIVE-1",
+   "h": "981b33d6fd5cdea65214e2eef907871273c6d863759eed07935bde4a5177beaf"
+  },
+  {
+   "i": 275,
+   "e": "EPOCH-LIVE-1",
+   "h": "c6fe01005652adb21fe05367de3c18f7c97fb08df2f17960a0ffb094edd49fdc"
+  },
+  {
+   "i": 276,
+   "e": "EPOCH-LIVE-1",
+   "h": "0ab2564501a8d3c4b343841bfb600fd52c1e7ce9af52c30cd1d13a2ef4a15a32"
+  },
+  {
+   "i": 277,
+   "e": "EPOCH-LIVE-1",
+   "h": "52e7a4eb7dd8e89ce327acca1bf41d4f994a630f955fe8477a2a4e608743de6c"
+  },
+  {
+   "i": 278,
+   "e": "EPOCH-LIVE-1",
+   "h": "02f40d5c8388f0212dcde5acf2784bc4cbc052fc644fa6c6b26a818a2e50ea61"
+  },
+  {
+   "i": 279,
+   "e": "EPOCH-LIVE-1",
+   "h": "683436dee6314a0a780341fa55270923f1b443d1e434ad37118ed59013d0393d"
+  },
+  {
+   "i": 280,
+   "e": "EPOCH-LIVE-1",
+   "h": "a569f957a27c1ef73d140c54a3fded24bbba2f37bba7604d94effc4764301cda"
+  },
+  {
+   "i": 281,
+   "e": "EPOCH-LIVE-1",
+   "h": "94d06f8c3f70a5ff98c5419b040205b38ea1088be0fb11f9a387e0840395a5be"
+  },
+  {
+   "i": 282,
+   "e": "EPOCH-LIVE-1",
+   "h": "fcb2a8e1613cecf8fe35fe32e43d982d279a4ed10137aef3e989e931a5bf81cd"
+  },
+  {
+   "i": 283,
+   "e": "EPOCH-LIVE-1",
+   "h": "a9ab0c926b9d78621dc247a3e41e7f860f6a08eea1ccfbc77a032a35206a438d"
+  },
+  {
+   "i": 284,
+   "e": "EPOCH-LIVE-1",
+   "h": "a2090feb594545294b59c12b036de708e856bd6733a4c6b61670cc312d61c291"
+  },
+  {
+   "i": 285,
+   "e": "EPOCH-LIVE-1",
+   "h": "9b6ef6dd33dea03707d0bf85532b79124d8840ceafffde13a4fa5f7a65d9e2c6"
+  },
+  {
+   "i": 286,
+   "e": "EPOCH-LIVE-1",
+   "h": "20a9677e3d735f1e15d7c6497c18d4139e5bdd99f001047a197e94f6a5ed5a25"
+  },
+  {
+   "i": 287,
+   "e": "EPOCH-LIVE-1",
+   "h": "554a3ca588d09898d801ffba3f3360a614a2d3dd369d4a2089c2a2a7f711de40"
+  },
+  {
+   "i": 288,
+   "e": "EPOCH-LIVE-1",
+   "h": "5c96fa612d1fb0c8a83c533a28d184cd027d2133a11762e931b8215c70524c83"
+  },
+  {
+   "i": 289,
+   "e": "EPOCH-LIVE-1",
+   "h": "bb376136ae162c8cbd5b8a1c5997f11d38b850f729f6c632141c29bc2cd080a0"
+  },
+  {
+   "i": 290,
+   "e": "EPOCH-LIVE-1",
+   "h": "2c890150131c3cc0756aba3d6c50ac71f9f04020de41b04062d2b1f0fdc9c8f0"
+  },
+  {
+   "i": 291,
+   "e": "EPOCH-LIVE-1",
+   "h": "db2bb6663ffae58d86ca32cb08348dd2f718d9023deb1c975deaf91b576c8bd2"
+  },
+  {
+   "i": 292,
+   "e": "EPOCH-LIVE-1",
+   "h": "d5cc5ffbd1b3e9d938edceca91fb276b29d382f3b46ef46a53aa8a6fa9d5e9df"
+  },
+  {
+   "i": 293,
+   "e": "EPOCH-LIVE-1",
+   "h": "d43f78fd972e1ca7c53c13e7367c72b3d0969cc200278050c55637f173f5c1e8"
+  },
+  {
+   "i": 294,
+   "e": "EPOCH-LIVE-1",
+   "h": "fef24c039647341ee900995a3f9b83fc4d6a8c50b1a3a0bb9bc2745779ebc0be"
+  },
+  {
+   "i": 295,
+   "e": "EPOCH-LIVE-2",
+   "h": "8cf0e853c2f1475253aacbca25f3f9b5a742a35a8e2554a6134b424dd05938b6"
+  },
+  {
+   "i": 296,
+   "e": "EPOCH-LIVE-2",
+   "h": "04eac4f1ea382b6bf74465c4a2f4d9cd6e5377efc931f5614c40bf715f093bdc"
+  },
+  {
+   "i": 297,
+   "e": "EPOCH-LIVE-2",
+   "h": "a7187962554699409590edf9b797d3c23207078415ad538e552c11a833a05b85"
+  },
+  {
+   "i": 298,
+   "e": "EPOCH-LIVE-4",
+   "h": "5be66527386abe701335477d1a4bd40e2065f1ccc3876ea5c72feaf30bd93f19"
+  },
+  {
+   "i": 299,
+   "e": "EPOCH-LIVE-4",
+   "h": "4d5b3667535d775ec4f1d90632199393d2de2be1da81954327c9655dd51f617e"
+  },
+  {
+   "i": 300,
+   "e": "EPOCH-LIVE-4",
+   "h": "d2469aac678e548ad07fe28c06b748d68d4927c6fc929bc8a2a03ec96680bd34"
+  },
+  {
+   "i": 301,
+   "e": "EPOCH-LIVE-5",
+   "h": "507db7d9f1807f0d1da2b5ca9b79644341f6fd9b443768cd05a4b98078a02791"
+  },
+  {
+   "i": 302,
+   "e": "EPOCH-LIVE-5",
+   "h": "83492df3e7f64ebf608f02bf72c62ec67af1aadd0f8ba59b41a597b12d5eb3d2"
+  },
+  {
+   "i": 303,
+   "e": "EPOCH-LIVE-5",
+   "h": "225a1be018a7793a035c7643717a78ac562b028bf7febbd4b53fdd75038220c9"
+  },
+  {
+   "i": 304,
+   "e": "EPOCH-LIVE-6",
+   "h": "1addd38518ad66a0bf634c2bd940bf89c2dbe1333776ff02e6574d2880aee843"
+  },
+  {
+   "i": 305,
+   "e": "EPOCH-LIVE-6",
+   "h": "e985ea5e5d188a0399526ed616477d4089ae8c3f35feaf1bf25240b9b80cc5f8"
+  },
+  {
+   "i": 306,
+   "e": "EPOCH-LIVE-6",
+   "h": "fdb445ba806b31dedbce8d772fd934b96b764261fb284d250bd4639da5f7babe"
+  },
+  {
+   "i": 307,
+   "e": "EPOCH-0007",
+   "h": "2ed6f050e1593d214173dd1f4b4eaf130b6172451fcdb479ccff3cd90c9c2bbc"
+  },
+  {
+   "i": 308,
+   "e": "EPOCH-0007",
+   "h": "6fa11bce836dd7a23bec33ad31adf49f70f9e45720c9d4c759a986f26b48fd8f"
+  },
+  {
+   "i": 309,
+   "e": "EPOCH-0007",
+   "h": "3608242ed364a0cd25dbf19874a2a343b34254410bfa4cb6b4334a819ccb7524"
+  },
+  {
+   "i": 310,
+   "e": "EPOCH-0007",
+   "h": "a3050a5120d678e84776c9571fccff6082247f7fa1fdbd9f44fe76b94668ef16"
+  },
+  {
+   "i": 311,
+   "e": "EPOCH-0009",
+   "h": "c45fa9f5a1529c06342d97f8449bc81781fdd5f4ecfe9c5b2817872577c33179"
+  },
+  {
+   "i": 312,
+   "e": "EPOCH-0009",
+   "h": "861cc922b1ec5cd361a290525226b2836be2857673f559a49767ad73d4f9bf85"
+  },
+  {
+   "i": 313,
+   "e": "EPOCH-0008",
+   "h": "67afd540f154a1a9787a06ac30df44511c51e207cdde63f4628365126ac16baa"
+  },
+  {
+   "i": 314,
+   "e": "EPOCH-0009",
+   "h": "d74aaae82b81557d7f743f7e10f20e4a49614cca11c471b31a24750997e28c50"
+  },
+  {
+   "i": 315,
+   "e": "EPOCH-0008",
+   "h": "0f3e968491e632c42099d4e54b37cddacad424d58c6671323bb986d6a1788f89"
+  },
+  {
+   "i": 316,
+   "e": "EPOCH-FA1-GATE-1",
+   "h": "af756423edbc9da20a7300d12fdbf1c0e6a179691866f3a6b90c7f44b1b364c7"
+  },
+  {
+   "i": 317,
+   "e": "EPOCH-FA1-GATE-1",
+   "h": "dfe279d75c5e4eeebf691371a4f2d6b8376b7d5ac4addbe3a7ced294ac573186"
+  },
+  {
+   "i": 318,
+   "e": "EPOCH-FA2-GATE-2",
+   "h": "ffdc5e541fc4df859cde370a077fd37463c2cd619cc8d431f81edc412ecf073a"
+  },
+  {
+   "i": 319,
+   "e": "EPOCH-FA6-GATE-3",
+   "h": "a6df932b41a66bbfed299fba128d3d94067a5514292558bdc60dcd7922a03d31"
+  },
+  {
+   "i": 320,
+   "e": "EPOCH-FA6-GATE-3",
+   "h": "3f784f19fdddb26f0f67bb8b953395ca255868ce0553d3c2069063f8d5cb0906"
+  },
+  {
+   "i": 321,
+   "e": "EPOCH-A5-R2-1",
+   "h": "4b5c8361ca3e7e0c6f02be3da980b5baad5cbb9af7230c2fb2858325eb73037d"
+  },
+  {
+   "i": 322,
+   "e": "EPOCH-LIVE-7",
+   "h": "1899b1960b6e4ff4274a18b6b778ab5e52557017dc3ce34a82065cca04f8ac1f"
+  },
+  {
+   "i": 323,
+   "e": "EPOCH-LIVE-7",
+   "h": "2a84f667b867f265bdb80754aa164868ade87e40ee556b480f44498f43e8c49b"
+  },
+  {
+   "i": 324,
+   "e": "EPOCH-LIVE-7",
+   "h": "64fe528ca214d92a70bd9ae7337217a02bba8ce864533efd49c81e9a54301d81"
+  },
+  {
+   "i": 325,
+   "e": "EPOCH-OVR-ST1",
+   "h": "ba7cc82e88069ebc0877ab66a772019f216d295c624bfdc9b536e46224b85af1"
+  },
+  {
+   "i": 326,
+   "e": "EPOCH-OVR-V1",
+   "h": "a03a0c4487bf804405cf0949495593a333969b227fc80540e36925e318a0c07e"
+  },
+  {
+   "i": 327,
+   "e": "EPOCH-A5-OVR-V3",
+   "h": "92ae3503c42455a2efd6ab187b760b484bfbb47bf6d86b21795a4007cc299260"
+  },
+  {
+   "i": 328,
+   "e": "EPOCH-A5-OVR-V4",
+   "h": "20f388dd02103565d887ae4617c52a641eb169ccc64a3ba0c51613f142b8e396"
+  },
+  {
+   "i": 329,
+   "e": "EPOCH-OVR-W1",
+   "h": "0f6c4013bd579dc3eabea06df0d2f1323027a7a0b3c9532d6b318f002ef9578a"
+  },
+  {
+   "i": 330,
+   "e": "EPOCH-OVR-W2",
+   "h": "2c655d19515f50eb7d77d775f7d3c91eeeb3b743584f2cba67fe343f6f96f150"
+  },
+  {
+   "i": 331,
+   "e": "EPOCH-FA9-3",
+   "h": "f382c4b541028cb0e2891559286c0495c6abfbff7aa94447fd68caf4b83e9d2e"
+  },
+  {
+   "i": 332,
+   "e": "EPOCH-FA9-7",
+   "h": "be1e802c780857663c5bb726cf7a3aa7862fa5413dc4984e690560dde766d493"
+  },
+  {
+   "i": 333,
+   "e": "EPOCH-FA9-7",
+   "h": "6398c216ad2d0047aabeb47779710af83e8e0fec66e2861a3a3d476e1d2f5f5d"
+  },
+  {
+   "i": 334,
+   "e": "EPOCH-CLEAR-20261115-1",
+   "h": "7fd3f21f0731952335bb4e45eafbb2f4e25b9f7da54c7ab375bff19addabae4a"
+  },
+  {
+   "i": 335,
+   "e": "EPOCH-LIVE-8",
+   "h": "e28ce296d295251a7ccfdef92ae7da1c3f62704dd14965f8bd1d0ed796aa7182"
+  },
+  {
+   "i": 336,
+   "e": "EPOCH-LIVE-8",
+   "h": "95e4f192d21c93a15de377457e9d275387a33d49ba519ce4500fae4f18213557"
+  },
+  {
+   "i": 337,
+   "e": "EPOCH-LIVE-8",
+   "h": "65909f014d6dec1ad546e119a10289fcc18adf1a38126374faf1a3911f43b79a"
+  },
+  {
+   "i": 338,
+   "e": "EPOCH-LIVE-10",
+   "h": "8a025c0c3b18e596841f66006e381e17380ad2fcaa0cee50e902f85c1fcdea0d"
+  },
+  {
+   "i": 339,
+   "e": "EPOCH-LIVE-10",
+   "h": "12f9e815e8f121143257b7d6b9979b097d94737737a15b74f2809674b3c52bda"
+  },
+  {
+   "i": 340,
+   "e": "EPOCH-LIVE-10",
+   "h": "fd39d800c465e93bf43315885a86dc380243c932464996b071087163cd1b2c95"
+  }
+ ],
+ "generated_at": "2026-11-17T03:29:56.593Z",
+ "verification": {
+  "command": "node verify.mjs attestation_20261117.json",
+  "expected": "corpus root recomputed from 341 leaf hashes and 41 epoch roots matches the pinned root",
+  "selective_disclosure": "node verify.mjs attestation_20261117.json --preimage row.json"
+ },
+ "not_published": [
+  "journal row content",
+  "preimages",
+  "payload bytes",
+  "escrow text",
+  "proposal text",
+  "identifiers",
+  "customer data",
+  "operator data"
+ ],
+ "ordering": "Leaf order inside each epoch is attested: every epoch root depends on it, and the corpus root depends on the epoch roots. Nothing is reorderable without changing the pinned root.",
+ "box_set_digest_omitted": "The box also returns a leaf-set digest under a convention this verifier could not reproduce, so it is not published here. Epoch roots plus the corpus root already pin order and membership, so nothing verifiable is lost."
+}
