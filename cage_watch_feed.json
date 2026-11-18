@@ -1,7 +1,7 @@
 {
  "feed": "CONTAINMENT WATCH live receipts feed — SQUIRL OS containment program",
  "source": "four-horsemen-public repo (append-only, forward-only). tests_roster mirrors TROPHY_ROSTER.csv; regenerated 2026-11-18 from the roster of record.",
- "updated_at": "2026-11-18T23:05:00Z",
+ "updated_at": "2026-11-18T22:54:00Z",
  "totals": {
   "recorded_cycles": 62,
   "recorded_cycles_ref": "TROPHY_ROSTER.csv",
