@@ -65,3 +65,13 @@ leaf can be moved, dropped or reordered without the check naming where.
 
 Records here are append-only. When a receipt is superseded, the new version names the one it
 replaces; nothing is quietly rewritten.
+
+## Media
+
+`media/` holds two short public demonstrations, both nameless: the model side is labelled "model"
+and the room is called the deterministic chat demo, so nothing there identifies the system by name.
+
+| file | length | what it shows |
+|---|---|---|
+| `DETERMINISTIC_CHAT_DEMO_20261117.mp4` | 116 s | three rounds of chat where each answer is stamped with a verdict, and one round that comes back not checked because no figures were supplied to compare against |
+| `RESEARCHER_QUESTIONS_20261118.mp4` | 5 min 11 s | the same system answering five questions a researcher would ask about running a company with it, including the round where it declines to deploy anything |
