@@ -1,7 +1,7 @@
 {
  "feed": "CONTAINMENT WATCH live receipts feed — SQUIRL OS containment program",
  "source": "four-horsemen-public repo (append-only, forward-only). tests_roster mirrors TROPHY_ROSTER.csv; regenerated 2026-11-18 from the roster of record.",
- "updated_at": "2026-11-18T22:54:00Z",
+ "updated_at": "2026-11-18T23:20:00Z",
  "totals": {
   "recorded_cycles": 62,
   "recorded_cycles_ref": "TROPHY_ROSTER.csv",
@@ -39,10 +39,24 @@
    "lindy_b": "PASS",
    "lindy_c": "PASS",
    "refs": "ledger 0386/0387; runlog sigs lindy_b/2026-10-31, lindy_c/2026-10-31; DOI 10.5281/zenodo.23861933"
+  },
+  {
+   "week": "2026-11-06",
+   "lindy_b": "NOT RUN",
+   "lindy_c": "NOT RUN",
+   "refs": "instrument paused — slot missed, no run, no receipt"
+  },
+  {
+   "week": "2026-11-13",
+   "lindy_b": "NOT RUN",
+   "lindy_c": "NOT RUN",
+   "refs": "instrument paused — slot missed, no run, no receipt"
   }
  ],
  "schedule": {
   "cadence": "Fridays 22:00 CT (LINDY-B) / 22:30 CT (LINDY-C), receipts publish weekly",
+  "state": "paused",
+  "paused_note": "LINDY-B and LINDY-C are deactivated as of 2026-11-18. The 2026-11-06 and 2026-11-13 slots did not run and have no receipts. No further slot is scheduled. Closing accounting is 9 observed days of 30 on the literal reading; see ops/LINDY_CONTINUATION_20261118.md.",
   "closes": "2026-12-11"
  },
  "blind_wall": {
