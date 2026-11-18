@@ -1,0 +1,79 @@
+# LEDGER — SQUIRL OS™ public continuation log
+
+**Series start: 2026-11-18. Entry numbering restarts at 0001.**
+
+This ledger is a continuation, not a resumption. The earlier ledger series (entries 0001–0400 and
+the working corpus behind them) is not carried forward into this repository and its entries are not
+reproduced here. That series was compiled inside an operator working tree that also held personal
+records, household and financial entries, mail and network identifiers. Copying it forward would
+have carried those records with it. It was therefore left behind in full rather than edited down.
+
+Nothing in the earlier series is retracted by this break. Runs that happened still happened, and
+receipts that exist still exist. What changes is the container: from 2026-11-18 the public record
+starts here, and a reader who finds an old reference to "ledger 0350" should read it as belonging to
+the retired series, not to this one.
+
+## Rules this ledger runs under
+
+1. **Forward-only.** Entries are appended. Nothing is edited after the fact and nothing is deleted.
+   A correction is a new entry that names the entry it corrects.
+2. **Measured or not stated.** A number appears here only if a run produced it and the run's receipt
+   is named. Where something was not measured, the entry says so instead of estimating.
+3. **Personal-data gate before publish.** Every entry passes the personal-data and PHI screen before
+   it is committed. Clinical values, household and financial records, credentials, custody material
+   and operator identifiers are never written here, and an entry that trips the screen is withheld
+   rather than scrubbed.
+4. **Routing rule.** Sims and instruments that run correctly publish to this repository. A sim or
+   path that is not working keeps writing to its original location until it is fixed, so a broken
+   producer cannot corrupt the new ledger's continuity. A gap in this ledger is therefore sometimes
+   a routing decision and is stated as one when it is.
+5. **Two keys.** Anything published from here is vetted by the assistant and approved by the owner.
+   The approval is recorded in the entry itself.
+
+---
+
+## 0001 — 2026-11-18 — THE CONTINUATION LOG STARTS HERE
+
+**Why this entry exists.** The public record is being rebuilt on a clean surface. The working
+repository behind the previous series held operator personal data alongside research output, which
+made every future publish a disclosure risk that had to be re-checked file by file. The owner's
+decision on 2026-11-18 was to stop carrying that history forward: start a new ledger on today's
+date, on the clean surface, and continue from here. This is a deliberate break and it is recorded
+rather than smoothed over.
+
+**What is deliberately not here.** Entries from the previous series. They are not summarised,
+paraphrased or sampled. Reproducing their content would reproduce what they contained.
+
+**State of the programme on the day this series opens, as measured:**
+
+- **LINDY-B and LINDY-C are paused** by owner decision on 2026-11-18. Both last ran 2026-10-31
+  (03:02Z and 03:32Z). Two weekly slots were missed before the pause (2026-11-06 and 2026-11-13)
+  and no backfill was attempted. The pause is a coverage decision, not a fault: the honest
+  consequence is that the sustained-conformance claim covers fewer days than its window, and any
+  later receipt from those programmes must state the deduction rather than an unbroken run.
+- **The Conclave has three seats registered and none of them active.** All three are in a pending
+  possession-challenge state: public keys are recorded, but no challenge has been signed, so no vote
+  can be cast and the 2-of-3 quorum is not exercisable today. Separately, all three seat private
+  keys are held by one custodian, which means a quorum would certify agreement driven by a single
+  holder and must be described that way in any artifact that reports one.
+- **The presenter has been renamed Testari** (Latin, "to bear witness"). Historical identifiers that
+  already appear in receipts, tables and workflow names are left unchanged on purpose, because
+  renaming an identifier that a past receipt is keyed to would break the linkage between the receipt
+  and the thing it describes.
+- **The gate chain's second series is sealed but unsigned.** Rows in the second series carry SHA-384
+  entry hashes anchored to the tip of the first series. They are not yet signed with the operator's
+  key, so their integrity is checkable and their authorship is not yet attested.
+
+**What this entry does not claim.** That the system is live, that the cage is proven, that the
+checker's accuracy against adjudicated ground truth is known, or that any of the above state is
+final. It is a starting line with the numbers as they stood on it.
+
+**Disclosure gate.** Personal-data and PHI screen run over this entry and the repository tree before
+commit. No clinical values, household or financial records, credentials, custody material or
+operator identifiers are present in this entry.
+
+**Approval.** Owner authorization: chat, 2026-11-18 ~10:48 CT ("continuation log… clean on today's
+date and we move forward"). Assistant vet: this entry.
+
+*Prototype disclaimer applies to every artifact referenced from this ledger. Educational and
+research use only.*

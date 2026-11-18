@@ -16,6 +16,7 @@ conditions and the failures left in place.
 - `attest/` — commitments over a private governance journal: leaf hashes and epoch roots, no content. Verifiable offline.
 - `docs/curriculum/` — teaching material.
 - `llm-guard-30day/` — a live preregistered test of a deterministic claim-checking gate, including its harness.
+- `LEDGER.md` — the continuation log, started 2026-11-18. The previous ledger series is not carried forward; the reason is stated in its first entry.
 
 ## What is not in here, and why
 
