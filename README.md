@@ -1,6 +1,6 @@
 # Four Horsemen — public research line
 
-Deterministic-machine benchmarks, preregistrations and receipts from the Squirrel OS research
+Deterministic-machine benchmarks, preregistrations and receipts from the SQUIRL OS™ research
 programme. Everything here is a record of something that was run, with the numbers, the pass
 conditions and the failures left in place.
 
@@ -75,3 +75,8 @@ and the room is called the deterministic chat demo, so nothing there identifies 
 |---|---|---|
 | `DETERMINISTIC_CHAT_DEMO_20261117.mp4` | 116 s | three rounds of chat where each answer is stamped with a verdict, and one round that comes back not checked because no figures were supplied to compare against |
 | `RESEARCHER_QUESTIONS_20261118.mp4` | 5 min 11 s | the same system answering five questions a researcher would ask about running a company with it, including the round where it declines to deploy anything |
+
+---
+
+SQUIRL OS™, DCAI™ and DSOS Science™ are trademarks of SquirlOS Technologies LLC. SQUIRL OS is an unregistered mark
+claimed by use; the receipts here do not depend on any registration.
