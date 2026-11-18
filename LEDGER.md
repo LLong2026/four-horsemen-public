@@ -77,3 +77,38 @@ date and we move forward"). Assistant vet: this entry.
 
 *Prototype disclaimer applies to every artifact referenced from this ledger. Educational and
 research use only.*
+
+---
+
+## 0002 — 2026-11-18 — CONCLAVE™ AND TESTARI™ PUBLISHED AS ONE SETUP
+
+**What changed.** The council and the presenter now have a single public home, `conclave-testari/`,
+instead of being described separately. Four files: `README.md` (the arrangement in one page),
+`STATE.md` (measured state with observation dates), `JOIN.md` (the specified connection and its
+limits), `NON-CLAIMS.md` (ten sentences the programme will not say).
+
+**Why as one thing.** They are one commitment: that a machine's output should be inspectable by a
+party who trusts neither the machine, the operator, nor the vendor. The presenter produces the thing
+to be inspected and the receipt that makes inspection possible; the council is where a disagreement
+about that inspection becomes a decision with names attached. Published apart, each half reads as a
+product claim. Published together, with the unwired parts named, the pair reads as what it is.
+
+**The honest state, stated in the folder itself rather than only here.** Three seats registered, none
+active, no vote castable, all three private keys with one custodian. Gate verdicts on 14 percent of
+the 50 newest replies, 64 percent lifetime, accuracy against adjudicated truth unmeasured, second
+chain series sealed with SHA-384 and unsigned. The wire between presenter and council is specified and
+not built.
+
+**Why the non-claims file is part of the artifact.** The failure mode this programme is built to
+catch is a confident sentence with nothing behind it. `NON-CLAIMS.md` writes down the ten sentences
+that would be false today, so a reviewer can hold this project to them and a future entry can name
+which line it supersedes.
+
+**Disclosure gate.** Personal-data and PHI screen run over the folder and the repository tree before
+commit. No clinical values, household or financial records, credentials, custody material or operator
+identifiers present.
+
+**Approval.** Owner authorization: chat, 2026-11-18 ~10:52 CT ("upload new conclave and Testari
+together make them one as it's a new set up"). Assistant vet: this entry.
+
+*Prototype disclaimer applies.*
