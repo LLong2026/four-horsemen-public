@@ -69,13 +69,15 @@ replaces; nothing is quietly rewritten.
 
 ## Media
 
-`media/` holds two short public demonstrations, both nameless: the model side is labelled "model"
-and the room is called the deterministic chat demo, so nothing there identifies the system by name.
+`media/` holds three short public demonstrations. The two chat recordings are nameless: the model side
+is labelled "model" and the room is called the deterministic chat demo, so nothing there identifies the
+system by name. The third shows the runtime itself executing, with no model in the loop.
 
 | file | length | what it shows |
 |---|---|---|
 | `DETERMINISTIC_CHAT_DEMO_20261117.mp4` | 116 s | three rounds of chat where each answer is stamped with a verdict, and one round that comes back not checked because no figures were supplied to compare against |
 | `RESEARCHER_QUESTIONS_20261118.mp4` | 5 min 11 s | the same system answering five questions a researcher would ask about running a company with it, including the round where it declines to deploy anything |
+| `RUNTIME_IN_OPERATION_20261118.mp4` | 1 min 40 s | ten scenes of the runtime executing: a manifest that checks its own bytes, a rebrand that passes where a one-character edit fails, and a guardian that refuses a destructive action with its reason code |
 
 ---
 
