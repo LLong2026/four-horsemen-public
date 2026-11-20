@@ -1,11 +1,14 @@
 ---
 title: "A quorum that cannot be forged"
-summary: "Published v0.2 (DOI 10.5281/zenodo.24385597) on the Conclave crossing gate: four legs of building a safer AI, the four defect classes the five-arm battery found in deployed code, and the measurements that now certify it."
+summary: "Paper (v0.3) on the Conclave crossing gate: what an adopter actually gets, the four legs of building a safer AI, the four defect classes the five-arm battery found in deployed code, and the measurements that now certify it. Published; concept DOI 10.5281/zenodo.24385596, v0.3 version DOI 10.5281/zenodo.24385683."
 ---
 
-> **Published v0.2, 2026-11-20. DOI 10.5281/zenodo.24385597.**
-> https://doi.org/10.5281/zenodo.24385597 · public repo copy in four-horsemen-public/docs/receipts/.
-> Two-key curation complete: Gabriel vetted, Leon approved 2026-11-20 21:12 CT.
+> **Published v0.3, 2026-11-20.**
+> Concept DOI 10.5281/zenodo.24385596, which always resolves to the newest version.
+> This version: 10.5281/zenodo.24385683. Version 0.2: 10.5281/zenodo.24385597.
+> Repo copy in four-horsemen-public/docs/receipts/.
+> v0.3 adds section 2, which states in outcome terms what the gate buys. v0.2 reported the
+> falsifications and left the purchase implied.
 
 # A quorum that cannot be forged: building a safer AI by making it falsifiable
 
@@ -43,6 +46,12 @@ could not reach.
 We make no primacy claim. The components are old. What we claim is one specific combination and one
 transferable habit: a gate that states what it cannot verify, in the same sentence as what it can.
 
+What it buys is narrower than safety and more useful than assurance. An organisation that adopts this
+can show a third party, from a receipt alone, that a given effect was authorised by a named person
+against one exact state, that no agent's own judgement entered the path, that the approval cannot be
+reused, and that the keys doing the authorising never sat on the server. It also inherits the four
+questions that catch a governance system reporting green while broken.
+
 
 Two limits are stated here rather than buried in a limits section, because both bear on how the result should be read. The V2 vote contract binds the payload and the seat but not the vote value, so a signed row does not by itself prove what the seat voted. And every seat private key is held by one custodian, so 2-of-3 certifies that three distinct keys signed, not that three independent people consented.
 ## 1. The ambition, stated plainly
@@ -56,9 +65,66 @@ judge itself, every judgement must be made by something that can be wrong in a w
 of the four legs below is an attempt to build such a thing, and each attempt failed at least once in a
 way worth reporting.
 
-## 2. The journey
+## 2. What this buys
 
-### 2.1 Leg one: containment
+A paper about falsification reads, section by section, as a list of things that did not work. That
+reading is fair to the method and unfair to the result, so the result is stated here, in outcome terms,
+before the journey.
+
+**A third party can check what your AI did without trusting you, and without access to your systems.**
+Every action this gate permits produces a receipt whose bytes are reproducible outside the system that
+made it: `printf '%s' '<payload_canonical>' | sha256sum` returns the digest the receipt claims. Bundles
+are signed with ML-DSA-87 and re-verify as INTACT or fail outright. An auditor, a customer or a sponsor
+holding nothing but the bundle can establish what was approved, by whom, over which state, and whether
+it was altered afterwards. What they have today, from almost every vendor, is an assurance.
+
+**An approval is spent by use.** An approval names the state hash it was granted against. When the
+store moved from `726dc355` to `9d60fa65`, the approval for the first state was refused as stale and
+nothing was written. A signature moved onto a different diff is refused. An approval minted by the
+issuing service itself is refused. A valid signature from a different keypair is refused. The honest
+path returns ALLOW with both signatures verified. An approval record therefore carries something a log
+entry does not: this person authorised this exact effect, once, and cannot authorise it again by
+accident.
+
+**An agent cannot act on its own judgement.** The gate accepts a purpose only when it is `human_typed`
+or drawn from a task record, and refuses `model`, `agent`, `llm`, `assistant` and `inferred`. "The agent
+decided" is not a claim anyone can make about a permitted effect, because the write path has no branch
+that produces it.
+
+**You get the four questions that catch a governance system lying.** The most transferable product of
+this work is a short list, and it came out of the failures. A quorum that counts rows rather than
+distinct seats will certify one assent and one abstention as agreement. A verifier that checks a
+signature and then discards it will write every row unsigned while reporting success. An audit that
+does not know which verification contract a row used will report correct signatures as invalid. A
+proposal path that never holds the payload bytes will accept bytes that do not hash to their own digest.
+Three of those four were silences: the system reported clean. Anyone procuring a governance layer can
+ask these four questions in an afternoon and learn more than a vendor questionnaire will tell them.
+
+**The custody problem is solved without a server key.** Seat signatures use ML-DSA-87 (FIPS 204), the
+level NSA requires for all classification levels under CNSA 2.0. The approving key never touches the
+server, the server holds no copy of it, and when a rotation happened the server-side material was
+destroyed and the fingerprint recorded instead. For records that must stay verifiable for decades, or
+for work that will be assessed against CNSA 2.0, that is the difference between a plan and a deployed
+path.
+
+**Numbers, not adjectives.** 930, 667 and 469 vote rows audited on three independent boxes with zero
+referential violations. Five fault types, each proven able to fail and then restored to a clean
+baseline. A measured false-positive rate on held-out corpora rather than a claimed one. Most safety
+claims arrive without a denominator. This one carries its denominators, including the rows it could not
+reach.
+
+**What it costs.** An adopter must run a signer off the server, hold their own keys, and accept that
+every write passes a gate that can say no. That friction is the mechanism, not an implementation
+detail: a gate that cannot refuse is a formality, and the refusal is what makes the receipt worth
+anything. The operational price is one extra step per approved action and one key ceremony per seat.
+
+**What it is not.** It is not a safe model, and no adopter should read it as one. It bounds what a model
+can cause without a person, and it makes every permitted cause checkable. That is narrower than safety,
+and it is more useful than assurance.
+
+## 3. The journey
+
+### 3.1 Leg one: containment
 
 The first build put a model inside a cage and asked whether the cage held. The immediate discovery was
 that the question is unanswerable as posed: a model asserting its own compliance is evidence of nothing.
@@ -71,7 +137,7 @@ aggregation: four of those probes had no measurement behind them, and the honest
 habit — NOT_CHECKED as a first-class outcome, never folded into a pass rate — is the thing that
 eventually made the gate's defects findable.
 
-### 2.2 Leg two: grounding
+### 3.2 Leg two: grounding
 
 The second leg attacked a different failure: a fluent reply that cites nothing real. A grounding check
 was built that returns GROUNDED only when a claim resolves to a hashed artifact with a matching span,
@@ -99,7 +165,7 @@ list is unmeasured. This is stated here rather than in a footnote because it is 
 failure mode of the whole program: each fix closes the case that found it and leaves an adjacent case
 unmeasured.
 
-### 2.3 Leg three: intent
+### 3.3 Leg three: intent
 
 The third leg addressed a gap that grounding cannot: a true statement can still be an unauthorized
 change. Approvals were bound to a computed effect and a state hash, and the purpose field accepts only
@@ -122,7 +188,7 @@ fresh read hashed the table to 823b6ecb against the 823b6ecb the guard predicted
 three write paths now share one property: the approval names a state hash, and the write is refused if the
 store is not in that state.
 
-### 2.4 Leg four: the gate
+### 3.4 Leg four: the gate
 
 The fourth leg is the subject of the rest of this paper. It answers one question with a
 machine-checkable answer: *did a required set of distinct principals attest to these exact bytes?*
@@ -132,7 +198,7 @@ a quorum of independently signed seat votes, and an audit that recomputes the re
 rather than trusting the write path. Signatures are ML-DSA-87 (FIPS 204). Three independent
 deployments, each with its own store, its own functions, and its own audit lineage.
 
-## 3. Mechanism
+## 4. Mechanism
 
 **Crossing and escrow.** A crossing records a payload, a digest over it, a proposing seat, and an
 epoch. The digest is the crossing's identity. Payload bytes are escrowed at submission and the
@@ -153,7 +219,7 @@ it is required to be provably able to fail.
 **Closure.** Crossings bind into a Merkle root per epoch. An epoch closes by re-pinning a root against a
 matching root. Journal rows are never deleted to make a root match.
 
-## 4. Threat model
+## 5. Threat model
 
 In scope: row injection by an attacker with store write access; duplicate-seat inflation;
 abstention-as-consent; payload substitution after the fact; vote-value tampering; orphan and dangling
@@ -162,7 +228,7 @@ references; silent escrow absence.
 Out of scope: compromise of the keystore holding all seat keys; compromise of the audit function
 itself; and any claim that a quorum means a change was desirable.
 
-## 5. Method
+## 6. Method
 
 A five-arm battery per deployment, run in two directions. Each arm must be shown able to fail: the
 forged condition must be rejected *and* the honest condition must still succeed. A fix with only the
@@ -181,9 +247,9 @@ and identical arm outcomes across passes. Separately, each audit had to pass a f
 tamper, duplicate seat, orphan row, hash substitution, unescrowed bytes — each producing a violation and
 each returning to clean after restore.
 
-## 6. Results
+## 7. Results
 
-### 6.1 Arms, before and after repair
+### 7.1 Arms, before and after repair
 
 | Box | Before | After | Passes |
 |---|---|---|---|
@@ -195,7 +261,7 @@ C2's before-column is the instructive one. The arms passed while the audit faile
 tested the gate and the audit tested the store. A gate that does not require authenticity passes a
 battery that only asks whether forged *counts* are rejected.
 
-### 6.2 Referential audits at close
+### 7.2 Referential audits at close
 
 | Box | Vote rows | Signed-verified | Legacy unsigned | Uncast | Violations |
 |---|---|---|---|---|---|
@@ -208,7 +274,7 @@ during a window in which the store's schema carried none of the provenance field
 destroyed by storage rather than declined by the seat. They are retained as evidence of the regression
 window, never counted as attestation, and the epochs they belong to are recorded as uncertified.
 
-### 6.3 Content audits and the unverifiable corpus
+### 7.3 Content audits and the unverifiable corpus
 
 | Box | Rows held | Verified | Unverifiable from the ledger alone |
 |---|---|---|---|
@@ -221,7 +287,7 @@ unverifiable rows are crossings made before escrow existed: their digests are re
 not, so nobody can now demonstrate what they carried. They are not violations. They are permanently
 weaker evidence, and an artifact quoting only the row count is misleading.
 
-### 6.4 Fault matrix
+### 7.4 Fault matrix
 
 All five fault types produced a violation on all three deployments and returned to exact baseline after
 restore. Representative: an orphan journal row moved C2 from 240 to 241 rows, held 235 to 236, findings
@@ -229,7 +295,7 @@ restore. Representative: an orphan journal row moved C2 from 240 to 241 rows, he
 `escrow_content_mismatch`. A single vote value flipped from assent to dissent took C1 from `ok: true` to
 `ok: false` with one violation naming the row and the seat, and back to `ok: true` on restore.
 
-## 7. The four defect classes
+## 8. The four defect classes
 
 **D1 — Counting rows instead of seats, and not reading the value.** The quorum read a vote table and
 counted rows. It did not check the vote value, so an abstention contributed to assent. It did not
@@ -260,7 +326,9 @@ eleven days. Silent failure in a verification path is worse than loud failure, b
 is the thing a reader trusts. The only reason these were found is that the system was built to produce
 NOT_CHECKED and to be run against itself.
 
-## 8. What the journey establishes
+## 9. What the journey establishes
+
+Section 2 stated the purchase. This section states the claim behind it, which is narrower.
 
 Not that the AI is safe. That the system around it can be shown wrong, and that it has been, four times,
 by its own instruments, with each falsification turned into a test that would catch its recurrence.
@@ -271,7 +339,7 @@ everything. The same is true of a monitor that reports a pass rate without its N
 grounding check that quotes a false-positive rate from a corpus it has since trained on, and a quorum
 that reports agreement without saying whether the seats were independent.
 
-## 9. Related work
+## 10. Related work
 
 Components, all predating this work: Merkle-bound append-only logs (Laurie, Langley and Kasper, RFC
 6962, June 2013, superseded by RFC 9162); the Byzantine generals formulation of quorum agreement
@@ -297,7 +365,7 @@ verify against a retrievable source, and unverifiable citations have been remove
 on trust. The honest positioning is *different in kind in one respect*: the artifact states what it
 cannot verify, in the same sentence as what it can.
 
-## 10. Limits
+## 11. Limits
 
 1. **Single custodian.** All three seat private keys are held in one workspace keystore. The correct
    description of a 2-of-3 crossing here is: one operator drove three seat identities over the same
@@ -324,14 +392,14 @@ cannot verify, in the same sentence as what it can.
 9. **The citation matcher is a phrase list**, and its accuracy against wording not on the list is
    unmeasured.
 
-## 11. Reproduction
+## 12. Reproduction
 
 Three independent deployments, each with its own store, function set and audit lineage. The battery was
 token-gated, hard-expiring, and disabled after use, with its token destroyed. Audit verdicts are
 recomputable from stored rows alone, which is the property that lets a third party check the numbers
 rather than trust them.
 
-## 12. What would falsify this
+## 13. What would falsify this
 
 - A forged quorum completing on any deployment: two rows for the same seat, an abstention counted as
   assent, or an unsigned row counted, any of which reaching `agreed`.
