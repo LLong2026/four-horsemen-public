@@ -1,10 +1,11 @@
 ---
 title: "A quorum that cannot be forged"
-summary: "Draft paper (v0.2) on the Conclave crossing gate: four legs of building a safer AI, the four defect classes the five-arm battery found in deployed code, and the measurements that now certify it. Not published, no DOI, awaiting two-key approval."
+summary: "Published v0.2 (DOI 10.5281/zenodo.24385597) on the Conclave crossing gate: four legs of building a safer AI, the four defect classes the five-arm battery found in deployed code, and the measurements that now certify it."
 ---
 
-> **Draft v0.2, 2026-11-20. Not published. No DOI. Nothing has been deposited anywhere.**
-> Awaiting Leon's approval under the two-key rule.
+> **Published v0.2, 2026-11-20. DOI 10.5281/zenodo.24385597.**
+> https://doi.org/10.5281/zenodo.24385597 · public repo copy in four-horsemen-public/docs/receipts/.
+> Two-key curation complete: Gabriel vetted, Leon approved 2026-11-20 21:12 CT.
 
 # A quorum that cannot be forged: building a safer AI by making it falsifiable
 
