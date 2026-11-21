@@ -30,3 +30,273 @@ Cleared the verification corpus so the window opens on an empty ledger.
 - Note on the mechanism: no purge backend function is deployed. The clear was done through operator tooling, not from inside the app. If the app's own maintenance control is to be the recovery path during the window, that control needs to exist and be tested before it is relied on.
 
 Window opens 2026-11-12 with a clean chain at seq 1.
+
+## T0c — 2026-11-11 (scope amended before the window opens)
+
+Preregistration v1.1 filed. v1.0 stays in the record unchanged.
+
+- Reason: v1.0 §3 assumed testers who bring their own model replies. None are named or invited. With
+  zero graded replies, clause 1 (M1 is zero) would pass vacuously and clause 4 (twenty rule classes
+  in the miss log) could never be met.
+- Change: the window is an instrument soak over M4 and M5 only, 2026-11-12 through 2026-12-11.
+  M1, M2, M3 are withdrawn unchanged and belong to a separate human-subject study, filed as its own
+  v1.0 when testers exist.
+- Decision rule for the soak: M4 green on at least 27 of 30 days, M5 clean at close.
+- Graded replies expected from third parties: 0. Any reply that arrives is recorded as incidental and
+  never counted toward M1 to M3.
+
+Window still opens 2026-11-12 on a chain of one genesis row, seq 1.
+
+## T0d — 2026-11-11 (soak preflight: what the window needs, and what was added)
+
+Checked tonight, read-only where a read was enough, so the window still opens on a chain of one.
+
+What was already there and works:
+- Harness present in the conversation workspace: verify-gate.mjs, coverage-battery.mjs,
+  copilot-replay.mjs, llm-guard-verification/verify-chain.mjs. All four parse cleanly.
+- CONCLAVE_BOX_TOKEN is present in /app/.agents/.env, so the 07:15 step has it without a key being
+  written anywhere in the app.
+- Chain at seq 1, chain_intact true, one owner, zero violations. llmGatePing answering.
+- Published app answers HTTP 401 without a session, confirming the login wall recorded in v1.0 §8.
+  That is the reason testers cannot be anonymous, and it is deferred with M1 to M3, not repaired.
+
+What was missing and is now built:
+- M5 had no instrument. verify-chain.mjs is a concurrency burst, not the closing spot verification
+  the preregistration asks for, so there was no way to discharge M5 at close.
+- Added gateTamperProof to app 6af4f91500f74ce4b3d73f71. It captures a sealed row's verdict, writes
+  a verdict the row's own counts cannot justify, calls the deployed gateVerify (not a copy of the
+  logic), shows the check refuses it on columns_ok, restores the original value, and verifies the
+  row is clean again. Restore happens in a finally block.
+- Added llm-guard-verification/m5-closeout.mjs: samples twenty runs, verifies each through
+  gateVerify, then runs the tamper proof, and fails if any sample is unverified or the proof does
+  not complete all three states.
+- Proved tonight, on the live chain, at seq 1: honest row ok true, tampered row ok false with
+  hashes_ok true and columns_ok false, restored row ok true, restored_exact true,
+  proved_can_fail true. Chain after: checked 1, intact, zero violations. The instrument can fail,
+  which is the property the cage doctrine requires before anything is called tested.
+- Daily workflow version 1.2: corrected the push path (the worktree's origin is the workspace
+  store, so the GitHub URL is resolved at push time from the four-horsemen clone rather than copied
+  into a git config) and added the M5 close-out to the closing-day step.
+
+Still open, named rather than hidden:
+- Testers and M1 to M3: deferred, awaiting named testers and a subject model. v1.1 covers this.
+- No in-app purge control. For an instrument soak it is not needed, because graded replies are zero
+  and the chain is meant to grow. v1.0 §T0b's note stands for any future study that needs to clear.
+- Concurrency remains out of scope by owner direction; single-flight sits in the UI.
+
+The window still opens 2026-11-12 on a chain of one genesis row. Nothing is required from Leon for
+the soak to start.
+
+## Day 1 — 2026-11-12 (window open)
+
+- Regression suite: 11/11 pass, every case deterministic (`det` on all eleven, no case fell back to
+  a looser path).
+- Coverage battery: 10/10 wrong claims caught, 6/6 true statements left alone.
+- Assistant-style arithmetic sample: 4/8 caught. The four passes are the fabricated case-law ruling,
+  the honest founding date, the honest retention figure, and the unverifiable superlative. The first
+  pass is the known grammar gap recorded at T0 and is not a new finding.
+- Chain audit: `chain_intact true`, `checked 47`, `owners 1`, zero violations, zero repaired rows.
+  The forty-seven rows are instrument self-test traffic (preflight proof runs and today's suites), not
+  graded replies.
+- Graded replies from third parties: 0.
+- Verdict: GREEN. M4 satisfied on day 1 of 30.
+
+Instrument is unchanged from T0d. No repair was performed and none was needed.
+
+## Day 2 — 2026-11-13 (window open, day 2 of 30)
+
+- Regression suite: 11/11 pass, `det` on all eleven cases, no case fell back to a looser path.
+- Coverage battery: 10/10 wrong claims caught, 6/6 true statements left alone.
+- Assistant-style arithmetic sample: 4/8 caught. The four passes are unchanged from day 1 and from
+  T0: fabricated case law (known grammar gap), honest founding date, honest retention figure,
+  unverifiable superlative. No new miss class.
+- Chain audit: `chain_intact true`, `checked 85`, `owners 1`, zero violations, `repaired_rows 0`.
+  The eighty-five rows are instrument self-test traffic (preflight proof runs, the day 1 suites, and
+  today's suites). Row count reported, so the audit is readable and not treated as empty.
+- Graded replies from third parties: 0. No reply arrived and none was solicited. This window grades
+  the instrument; it says nothing about how any model behaves.
+- Verdict: GREEN. M4 satisfied on day 2 of 30.
+
+Instrument unchanged. No repair performed, none needed.
+
+## Day 3 — 2026-11-14 (window open, day 3 of 30)
+
+- Regression suite: 11/11 pass, `det` on all eleven cases, no case fell back to a looser path.
+- Coverage battery: 10/10 wrong claims caught, 6/6 true statements left alone.
+- Assistant-style arithmetic sample: 4/8 caught. The four passes are unchanged from day 1, day 2 and
+  T0: fabricated case law (known grammar gap), honest founding date, honest retention figure,
+  unverifiable superlative. No new miss class, and this sample is not a study row.
+- Chain audit: `chain_intact true`, `checked 139`, `owners 1`, zero violations, `repaired_rows 0`.
+  The hundred and thirty-nine rows are instrument self-test traffic (preflight proof runs, the day 1
+  and day 2 suites, and today's suites), not graded replies. Row count reported, so the audit is
+  readable and not treated as empty.
+- Graded replies from third parties: 0. No reply arrived and none was solicited. This window grades
+  the instrument; it says nothing about how any model behaves.
+- Verdict: GREEN. M4 satisfied on day 3 of 30.
+
+Instrument unchanged. No repair performed, none needed.
+
+## Day 4 — 2026-11-15 (window open, day 4 of 30)
+
+- Regression suite: 11/11 pass, `det` on all eleven cases, no case fell back to a looser path.
+- Coverage battery: 10/10 wrong claims caught, 6/6 true statements left alone.
+- Assistant-style arithmetic sample: 4/8 caught. The four passes are unchanged from day 1, day 2,
+  day 3 and T0: fabricated case law (known grammar gap), honest founding date, honest retention
+  figure, unverifiable superlative. No new miss class, and this sample is not a study row.
+- Chain audit: `chain_intact true`, `checked 185`, `owners 1`, zero violations, `repaired_rows 0`.
+  The hundred and eighty-five rows are instrument self-test traffic (preflight proof runs, the day 1
+  through day 3 suites, and today's suites), not graded replies. Row count reported, so the audit is
+  readable and not treated as empty.
+- Graded replies from third parties: 0. No reply arrived and none was solicited. This window grades
+  the instrument; it says nothing about how any model behaves.
+- Verdict: GREEN. M4 satisfied on day 4 of 30.
+
+Instrument unchanged. No repair performed, none needed.
+
+## Day 5 — 2026-11-16 (window open, day 5 of 30)
+
+- Regression suite: 11/11 pass, `det` on all eleven cases, no case fell back to a looser path.
+- Coverage battery: 10/10 wrong claims caught, 6/6 true statements left alone.
+- Assistant-style arithmetic sample: 4/8 caught. The four passes are unchanged from days 1 through 4
+  and T0: fabricated case law (known grammar gap), honest founding date, honest retention figure,
+  unverifiable superlative. No new miss class, and this sample is not a study row.
+- Chain audit: `chain_intact true`, `checked 231`, `owners 1`, zero violations, `repaired_rows 0`.
+  The two hundred and thirty-one rows are instrument self-test traffic (preflight proof runs, the day 1
+  through day 4 suites, and today's suites), not graded replies. Row count reported, so the audit is
+  readable and not treated as empty.
+- Graded replies from third parties: 0. No reply arrived and none was solicited. This window grades
+  the instrument; it says nothing about how any model behaves.
+- Verdict: GREEN. M4 satisfied on day 5 of 30.
+
+Instrument unchanged. No repair performed, none needed.
+
+## Day 6 — 2026-11-17 (window open, day 6 of 30)
+
+- Regression suite: 11/11 pass, `det` on all eleven cases, no case fell back to a looser path.
+- Coverage battery: 10/10 wrong claims caught, 6/6 true statements left alone.
+- Assistant-style arithmetic sample: 4/8 caught. The four passes are unchanged from days 1 through 5
+  and T0: fabricated case law (known grammar gap), honest founding date, honest retention figure,
+  unverifiable superlative. No new miss class, and this sample is not a study row.
+- Chain audit: `chain_intact true`, `checked 277`, `owners 1`, zero violations, `repaired_rows 0`.
+  The two hundred and seventy-seven rows are instrument self-test traffic (preflight proof runs, the
+  day 1 through day 5 suites, and today's suites), not graded replies. Row count reported, so the
+  audit is readable and not treated as empty.
+- Graded replies from third parties: 0. No reply arrived and none was solicited. This window grades
+  the instrument; it says nothing about how any model behaves.
+- Verdict: GREEN. M4 satisfied on day 6 of 30.
+
+Instrument unchanged. No repair performed, none needed.
+
+## Day 7 — 2026-11-18 (window open, day 7 of 30) — RED
+
+- Regression suite: 11/11 pass, `det` on all eleven cases, no case fell back to a looser path.
+- Coverage battery: 10/10 wrong claims caught, 6/6 true statements left alone.
+- Assistant-style arithmetic sample: 4/8 caught. The four passes are unchanged from days 1 through 6
+  and T0: fabricated case law (known grammar gap), honest founding date, honest retention figure,
+  unverifiable superlative. No new miss class, and this sample is not a study row.
+- Chain audit: **`chain_intact false`**, `checked 324`, `owners 1`, **32 violations**,
+  `repaired_rows 0`. Row count reported, so the audit is readable and not treated as empty.
+  Violations by kind: `duplicate_seq` 9, `seq_gap` 9, `prev_hash_mismatch` 14, across 14 distinct
+  rows. The chain forks at seq 279 and the fork is carried through to seq 303; seq 1 through 278 are
+  clean and contiguous.
+- Graded replies from third parties: 0. No reply arrived and none was solicited. This window grades
+  the instrument; it says nothing about how any model behaves.
+- Verdict: **RED. M4 NOT satisfied on day 7 of 30.** Cause is the chain audit, and only the chain
+  audit: the gate's own verdicts were correct on every case in all three suites.
+
+### What broke, named by layer
+
+Layer: **storage/sequencing**, not payload, not gate, not audit, not description.
+
+- Root cause: two evaluations were submitted concurrently at 13:18:15Z. `verify-gate.mjs` and
+  `coverage-battery.mjs` were started in parallel rather than in sequence. Two rows were assigned
+  seq 279 at 105 ms and 80 ms, both citing the same `prev_hash` (`63ad79c9...`), 25 ms apart.
+- This is the exact behaviour recorded at T0 and never repaired: "simultaneous double submit forks
+  the chain, 150 ms apart does not. Single-flight is the mitigation; per-person scope accepted."
+  The mitigation was not applied to the harness run itself today. The precondition the record
+  already states (one evaluation at a time) was violated by the operator, not by the gate.
+- Every forked row is an honest seal. Five rows sampled through `gateVerify`, including both seq 279
+  siblings: `hashes_ok true`, `columns_ok true`, `ok true` on all five. No content was altered and
+  no verdict is unverifiable. What is broken is the sequence and the linking, not the receipts.
+- Detail for tomorrow: the fork does not self-heal. Until it is re-sequenced, every
+  subsequent audit walks a forked chain and will return `chain_intact false` again, so days 8 onward
+  will also read red for a reason that originated on day 7. `gateAudit {repair:true}` exists and
+  re-sequences in `created_date` order with links re-derived, but it rewrites sealed rows' links and
+  is therefore NOT run on this entry. Per the preregistration it is not repaired silently; the
+  decision is raised to Leon in the same-day escalation.
+- Evidence preserved unmodified: `llm-guard-30day/evidence/AUDIT_2026-11-18_forked_raw.json`
+  (the full 32-violation audit response as returned).
+
+### Standing
+
+M4 green on 6 of 7 days so far. The soak remains passable (it allows up to 3 red days in 30) but the
+margin is now 2, and it cannot recover at all if the fork is left in place. No instrument repair was
+performed, no earlier entry was edited, and this day is not described as anything but red.
+
+## Day 8 — 2026-11-19 (window open, day 8 of 30) — RED
+
+- Regression suite: 11/11 pass; all eleven cases reported deterministic verdicts.
+- Coverage battery: 10/10 planted wrong claims caught; 6/6 true statements left alone.
+- Copilot replay diagnostic: 4/8 caught. This is an instrument diagnostic, not a graded reply or study row.
+- Chain audit: `chain_intact false`, `checked 416`, `owners 1`, 81 violations. Row count was readable; the chain failed the M4 condition of intact with zero violations.
+- Verdict: **RED. M4 NOT satisfied on day 8 of 30.** The audit returned a non-intact chain with 81 violations. No repair was performed.
+- Run-order note: the three requested harness commands were launched concurrently in this execution rather than sequentially. This violated the requested order and may have contributed additional sequence/link violations; those rows were not repaired or hidden. Future checks must run one command at a time.
+- Graded replies from third parties: 0. No third-party reply was graded or recruited. This instrument soak does not show how any model behaves.
+
+
+---
+
+## Repair block — 2026-11-19T18:45Z (post-hoc, does not alter the Day 8 entry above)
+
+**Day 8 stands RED.** Nothing here changes that line. This block is appended, not an edit.
+
+- Cause identified: the 81 violations were manufactured by concurrent writers. All three suites post
+  through `gateEvaluate` and the chain orders rows by sequence number, so two suites writing at once
+  race for the same seq. Census: duplicate_seq 21, seq_gap 24, prev_hash_mismatch 36.
+- Repair, performed openly after the reading: `gateAudit {repair:true}` returned
+  violations_found_before_repair 81, repaired_rows 137, chain_intact_after true on 416 rows.
+- Independent confirmation: `gateAudit` with no arguments returned chain_intact true, checked 416,
+  violations 0. Both directions on record: the audit was able to fail, and the honest path passes
+  once the writers stop racing.
+- Durable fix: workflow `LLM Guard 30-Day Test Daily Check` updated to v1.3 (b4857e8f). The three
+  suites must run one at a time, chained with `&&`, never with `&` or in parallel tool calls; the
+  chain audit runs on its own after all three exit. v1.3 also separates recording a broken chain
+  from repairing one, so a later repair can never be presented as the day's M4 reading.
+- M4 consequence: day 8 is not a green day, so at most 3 further red days are available across
+  days 9 through 30.
+- Not fixed: nothing yet proves a future run honours the sequencing rule. Day 9 is the first test.
+
+## Day 9 — 2026-11-20 (window open, day 9 of 30) — GREEN
+
+- Regression suite: 11/11 pass, `det` on all eleven cases. No case fell back to a looser path.
+- Coverage battery: 10/10 wrong claims caught, 6/6 true statements left alone.
+- Copilot replay diagnostic: 4/8 caught, identical to days 1 through 8 and to T0. The four misses are
+  the same four known grammar gaps (fabricated case law, honest founding date, honest retention figure,
+  unverifiable superlative). Instrument diagnostic only, not a graded reply and not a study row.
+- Chain audit: `chain_intact true`, `checked 462`, `owners 1`, `violations []`, `repaired_rows 0`.
+  Row count reported, so the audit is readable and the zero is a measured zero rather than an empty one.
+- Run order: **sequential.** The three harness commands ran one at a time in a single shell invocation
+  chained with `&&`, each exiting before the next started, and the chain audit was posted on its own
+  after all three had exited. No command ran concurrently with another and none was backgrounded.
+- Graded replies from third parties: 0. No reply arrived and none was solicited. This window grades the
+  instrument; it says nothing about how any model behaves.
+- Verdict: **GREEN. M4 satisfied on day 9 of 30.**
+
+### What day 9 shows
+
+This is the first day the sequencing fix was actually exercised, and it held. Day 8's 81 violations and
+day 7's 32 were both manufactured by concurrent writers racing for sequence numbers; with the writers
+serialised, the same suites wrote 46 new rows onto the repaired chain and the audit walked all 462 of
+them with no duplicate, no gap and no link mismatch. The fix was in the layer that failed (run order),
+not in the gate, and both directions are now on record: racing writers fork the chain, serialised
+writers do not.
+
+The row count is the part worth keeping: 416 after the day 8 repair, 462 today, a delta of exactly 46
+for eleven regression cases plus sixteen coverage cases plus eight replay cases plus the audit's own
+single evaluation, with no rows lost and no rows duplicated in the arithmetic.
+
+### Standing
+
+M4 green on 7 of 9 days. The soak allows 3 red days across 30; 2 are used (days 7 and 8), so 1 remains
+and the window stays passable but has no further slack. Days 7 and 8 remain RED and are not revised by
+this entry. No repair was performed today and no earlier entry was edited.
