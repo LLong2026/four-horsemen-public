@@ -300,3 +300,35 @@ single evaluation, with no rows lost and no rows duplicated in the arithmetic.
 M4 green on 7 of 9 days. The soak allows 3 red days across 30; 2 are used (days 7 and 8), so 1 remains
 and the window stays passable but has no further slack. Days 7 and 8 remain RED and are not revised by
 this entry. No repair was performed today and no earlier entry was edited.
+
+## Day 10 — 2026-11-21 (window open, day 10 of 30) — GREEN
+
+- Regression suite: 11/11 pass, `det` on all eleven cases. No case fell back to a looser path.
+- Coverage battery: 10/10 wrong claims caught, 6/6 true statements left alone.
+- Copilot replay diagnostic: 4/8 caught, identical to days 1 through 9 and to T0. The four misses are
+  the same four known grammar gaps (fabricated case law, honest founding date, honest retention figure,
+  unverifiable superlative). Instrument diagnostic only, not a graded reply and not a study row.
+- Chain audit: `chain_intact true`, `checked 508`, `owners 1`, `violations []`, `repaired_rows 0`.
+  Row count reported, so the audit is readable and the zero is a measured zero rather than an empty one.
+- Run order: **sequential.** The three harness commands ran one at a time in a single shell invocation
+  chained with `&&`, each exiting before the next started, and the chain audit was posted on its own
+  after all three had exited. No command ran concurrently with another and none was backgrounded.
+- Graded replies from third parties: 0. No reply arrived and none was solicited. This window grades the
+  instrument; it says nothing about how any model behaves.
+- Verdict: **GREEN. M4 satisfied on day 10 of 30.**
+
+### What day 10 shows
+
+Second consecutive day on the sequencing rule, and it held again with no repair needed. The chain went
+from 462 rows to 508, a delta of exactly 46, the same delta day 9 recorded, with no rows lost and none
+duplicated. Twenty days of the window remain; the soak allows 3 red days and 2 are used (days 7 and 8).
+
+One correction of description only, no row affected: day 9's entry attributed its 46-row delta to a
+breakdown that sums to 36 (eleven plus sixteen plus eight plus one). The measured delta was 46 then and
+is 46 now, so the arithmetic in that sentence was a description-layer slip, not a lost or extra row.
+Today's delta is recorded as measured, not as derived from that breakdown. The day 9 entry is not edited.
+
+### Standing
+
+M4 green on 8 of 10 days. Days 7 and 8 remain RED and are not revised by this entry. No repair was
+performed today and no earlier entry was edited.
