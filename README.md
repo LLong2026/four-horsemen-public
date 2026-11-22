@@ -15,21 +15,24 @@ conditions and the failures left in place.
 - `docs/receipts/` — machine-readable receipts: hashes, verdicts, counts.
 - `attest/` — commitments over a private governance journal: leaf hashes and epoch roots, no content. Verifiable offline.
 - `docs/curriculum/` — teaching material.
-- `llm-guard-30day/` — a live preregistered test of a deterministic claim-checking gate, including its harness.
+- `llm-guard-30day/` — the daily ledger and harness of a preregistered soak of a deterministic
+  claim-checking gate, written every day for the length of the window (closing 2026-12-11). The
+  instrument was renamed the LLM Cage on 2026-11-20; this directory keeps its original name.
+- `cage_watch_feed.json` — a dated copy of the containment feed, frozen as it stood on 2026-11-18.
+  The live feed is published from `LLong2026/cage-watch-feed` and this copy is not updated. Do not
+  cite this file for current counts.
 - `LEDGER.md` — the continuation log, started 2026-11-18. The previous ledger series is not carried forward; the reason is stated in its first entry.
 
 ## What is not in here, and why
 
 This repository was built as a fresh export rather than opened from an existing working
-repository. Source material contained operator working files, personal records, credentials in
-config files, and third-party data that were never meant to be published. None of it was copied.
-The export was produced by allowlist, screened for personal, health, financial, credential,
-network and custody identifiers, and every file that tripped a screen was left out rather than
-edited.
+repository. It was produced by allowlist: only files matching an approved pattern were copied,
+and each was screened before it was added. Every file that tripped a screen was left out rather
+than edited.
 
-A receipt that is missing from `docs/receipts/` is not an accident. It either carried a
-prohibited identifier or it quoted a private conversation. The omission is deliberate and the
-underlying run still happened.
+A receipt that is missing from `docs/receipts/` is not an accident. It failed a screen, so it
+was omitted, and the underlying run still happened. Omitting it is the disclosure; publishing it
+would not be.
 
 ## Reading the receipts
 
