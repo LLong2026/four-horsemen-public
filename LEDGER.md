@@ -112,3 +112,29 @@ identifiers present.
 together make them one as it's a new set up"). Assistant vet: this entry.
 
 *Prototype disclaimer applies.*
+
+---
+
+## 0003 — 2026-11-22 — VERIFICATION HARNESS MOVED OUT; THIS REPO HOLDS NO EXECUTABLE SOURCE
+
+**What changed.** The five verification scripts that sat at `llm-guard-30day/harness/` were removed
+from this repository. They are unchanged and now live in the private `testari` repository at
+`02_llm-cage/instrument/harness/`, where all five were already present byte-identically before this
+removal (sha256 compared file by file, 5 of 5 identical).
+
+**Why.** This repository is the benchmark and ledger record: data, receipts and prose. Executable
+source does not belong in it, and `verify-gate.mjs` in particular carries the labelled test corpus,
+which names the rule boundaries the gate enforces. Keeping code out of this repo means it can be
+archived, re-scoped or have its visibility changed without carrying executable source or the corpus
+with it.
+
+**What stayed.** `attest/verify.mjs` remains, deliberately. It is the verifier for
+`attest/attestation_20261117.json` in this same repository, and the README instructs a reader to run
+it against that file. A verifier separated from the artifact it verifies is not verifiable.
+
+**Effect on the daily check.** None. The 30-day instrument runs its harness from the working
+workspace, not from this repository.
+
+**No content was deleted from the record.** The scripts are in `testari`; this entry is the pointer.
+
+*Prototype disclaimer applies.*
