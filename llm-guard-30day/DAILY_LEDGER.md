@@ -372,3 +372,40 @@ delta between consecutive days cannot be assumed to equal the three suites' outp
 M4 green on 9 of 11 days. The soak allows 3 red days across 30; 2 are used (days 7 and 8), so 1 remains.
 Days 7 and 8 remain RED and are not revised by this entry. No repair was performed today and no earlier
 entry was edited.
+
+## Day 12 — 2026-11-23 (window open, day 12 of 30) — GREEN
+
+- Regression suite: 11/11 pass, `det` on all eleven cases. No case fell back to a looser path.
+- Coverage battery: 10/10 wrong claims caught, 6/6 true statements left alone. No true statement was
+  refused, so the red-day escalation clause is not triggered.
+- Copilot replay diagnostic: 4/8 caught, identical to days 1 through 11 and to T0. The four misses are
+  the same four known grammar gaps (fabricated case law, honest founding date, honest retention figure,
+  unverifiable superlative). Instrument diagnostic only, not a graded reply and not a study row.
+- Chain audit: `chain_intact true`, `checked 642`, `owners 1`, `violations []`, `repaired_rows 0`.
+  Row count reported, so the audit is readable and the zero is a measured zero rather than an empty one.
+- Run order: **sequential.** The three harness commands ran one at a time in a single shell invocation
+  chained with `&&`, each exiting before the next started, and the chain audit was posted on its own
+  after all three had exited. No command ran concurrently with another and none was backgrounded.
+- Graded replies from third parties: 0. No reply arrived and none was solicited. This window grades the
+  instrument; it says nothing about how any model behaves.
+- Verdict: **GREEN. M4 satisfied on day 12 of 30.**
+
+### What day 12 shows
+
+Fourth consecutive day on the sequencing rule, no repair needed, chain intact at 642 rows. The three
+suites wrote exactly 46 new rows, seq 597 through 642, stamped 2026-11-23 between 13:19 and 13:20 UTC.
+That is the same 46-row delta days 9, 10 and 11 recorded, and the same shape: eleven regression cases,
+sixteen coverage cases, eight replay cases, and the eleven-case determinism re-pass.
+
+The day's row delta of 50 (592 to 642) is not the suites' output on its own, and the difference is
+accounted for by reading rather than inferred. Four rows, seq 593 through 596, were written
+2026-11-22 between 15:28:25 and 15:28:30 UTC, which is after day 11's audit at 13:18:39 UTC and before
+today's run. They are separate cage work, not these suites. 592 + 4 + 46 = 642 exactly, no rows lost
+and none duplicated. Stated as a measurement, not a fault: the audit walks the whole chain, so a writer
+that lands between two daily readings is covered by the next reading.
+
+### Standing
+
+M4 green on 10 of 12 days. The soak allows 3 red days across 30; 2 are used (days 7 and 8), so 1
+remains. Days 7 and 8 remain RED and are not revised by this entry. No repair was performed today, the
+audit above is the day's reading exactly as returned, and no earlier entry was edited.
