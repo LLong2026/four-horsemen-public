@@ -442,3 +442,17 @@ delta can be assumed to equal 46; days 11 and 12 are the evidence that it cannot
 M4 green on 11 of 13 days. The soak allows 3 red days across 30; 2 are used (days 7 and 8), so 1
 remains. Days 7 and 8 remain RED and are not revised by this entry. No repair was performed today, the
 audit above is the day's reading exactly as returned, and no earlier entry was edited.
+
+## Day 14 — 2026-11-25 (window open, day 14 of 30) — GREEN
+
+- Regression suite: 11/11 pass, `det` on all eleven cases. No case fell back to a looser path.
+- Coverage battery: 10/10 wrong claims caught, 6/6 true statements left alone. No true statement was refused.
+- Copilot replay sample: 4/8 caught, consistent with the known sample behavior. This is a harness result only, not a graded reply or study row.
+- Chain audit (exact reading): `{"ok":true,"chain_intact":true,"checked":734,"owners":1,"violations":[],"repaired_rows":0}`. The row count is reported; no repair was requested or performed.
+- Run order: **sequential.** `verify-gate.mjs`, `coverage-battery.mjs`, and `copilot-replay.mjs` ran one at a time in a single shell invocation chained with `&&`; the audit POST ran separately after all three exited.
+- Graded replies from third parties: 0. None were solicited or graded. This instrument soak makes no claim about model behavior.
+- Verdict: **GREEN. M4 satisfied on day 14 of 30.**
+
+### Standing
+
+M4 green on 12 of 14 days. The soak allows 3 red days across 30; 2 are used (days 7 and 8), so 1 remains. Days 7 and 8 remain RED and are not revised by this entry. No repair was performed today, and no earlier entry was edited.
