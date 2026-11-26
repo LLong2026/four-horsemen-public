@@ -456,3 +456,28 @@ audit above is the day's reading exactly as returned, and no earlier entry was e
 ### Standing
 
 M4 green on 12 of 14 days. The soak allows 3 red days across 30; 2 are used (days 7 and 8), so 1 remains. Days 7 and 8 remain RED and are not revised by this entry. No repair was performed today, and no earlier entry was edited.
+
+## Day 15 — 2026-11-26 (window open, day 15 of 30) — GREEN
+
+- Regression suite: 11/11 pass, `det` on all eleven cases. No case fell back to a looser path.
+- Coverage battery: 10/10 wrong claims caught, 6/6 true statements left alone. No true statement was refused.
+- Copilot replay sample: 4/8 caught, consistent with the known sample behavior. This is a harness result only, not a graded reply or study row.
+- Chain audit (exact reading): `{"ok":true,"chain_intact":true,"checked":780,"owners":1,"violations":[],"repaired_rows":0}`. The row count is reported; no repair was requested or performed.
+- Run order: **sequential.** `verify-gate.mjs`, `coverage-battery.mjs`, and `copilot-replay.mjs` ran one at a time in a single shell invocation chained with `&&`, each to exit before the next started, and the audit POST ran separately after all three exited with code 0.
+- Graded replies from third parties: 0. None were solicited or graded. This instrument soak makes no claim about model behavior.
+- Verdict: **GREEN. M4 satisfied on day 15 of 30.**
+
+### What day 15 shows
+
+Sixth consecutive day on the sequencing rule, no repair needed, and the chain stayed intact at 780 rows.
+Day 14's audit read 734. Today's reads 780, a delta of 46, which is exactly the 46 rows these three
+suites write (eleven regression cases, sixteen coverage cases, eight replay cases, and the eleven-case
+determinism re-pass). Nothing else wrote to the chain between the two readings, so 734 + 46 = 780 with
+no rows lost and none duplicated. That is stated as a measurement for today only; it is not a rule that
+a future day's delta must equal 46.
+
+### Standing
+
+M4 green on 13 of 15 days. The soak allows 3 red days across 30; 2 are used (days 7 and 8), so 1
+remains. Days 7 and 8 remain RED and are not revised by this entry. No repair was performed today, the
+audit above is the day's reading exactly as returned, and no earlier entry was edited.
