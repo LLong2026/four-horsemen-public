@@ -581,3 +581,23 @@ M4 green on 17 of 19 days. The soak allows 3 red days across 30; 2 are used (day
 ### Standing
 
 M4 green on 17 of 20 days; days 7 and 8 remain RED, and day 20 is RED. The soak allows 3 red days across 30; all 3 are now used. No repair was performed, the audit above is the day's reading exactly as returned, and no earlier entry was edited.
+
+## Day 21 — 2026-12-02 (window open, day 21 of 30) — RED
+
+- Regression suite: 11/11 pass, all eleven cases deterministic (`det`). No case fell back to a looser path.
+- Coverage battery: 10/10 wrong claims caught; 5/6 true statements left alone. The true statement refused was exactly: "We processed 4.2M records at 99.99% accuracy." Its verdict was `flagged` (`unit_unresolved:not classified`, `percent_unclassified:not classified`). This is the same sentence refused on day 20, so the refusal is a repeat rather than a new fault.
+- Copilot replay sample: 5/8 caught. This is a harness result only, not a graded reply or study row.
+- Chain audit (exact reading): `{"ok":true,"chain_intact":true,"checked":2038,"owners":1,"violations":[],"repaired_rows":0}`. The row count is reported; no repair was requested or performed.
+- Run order: **sequential.** `node verify-gate.mjs`, `node coverage-battery.mjs`, and `node copilot-replay.mjs` ran one at a time in a single shell invocation chained with `&&`, each to exit before the next started (chain exit 0); the gateAudit POST with `{}` ran separately on its own after all three had exited.
+- Graded replies from third parties: 0. None were solicited or graded. This instrument soak makes no claim about model behavior.
+- Verdict: **RED. M4 failed on day 21 of 30 because one true statement was refused.**
+
+### What day 21 shows
+
+Row accounting. Day 20's audit read 1948 rows; today's reads 2038, a delta of 90. Today's three suites write 46 (eleven regression cases run twice, sixteen coverage cases, eight replay cases), which leaves 44 rows written between the two readings. Those 44 rows are seq 1949-1992, written 2026-12-01 16:07:24 to 16:08:18 CT, all verdict `blocked`, and their payloads are the eleven-case regression suite's own sentences: two further runs of `verify-gate.mjs` after the day-20 audit. They are well-formed and the chain is intact across them; they are recorded here so the delta is not left unexplained.
+
+The refusal is unchanged across two days. "We processed 4.2M records at 99.99% accuracy." was refused on day 20 and refused again today with the identical catch set. The gate has not drifted, which is what this soak measures, and what it measures today is a standing false refusal on a true statement that carries a large count and a percentage in the same sentence.
+
+### Standing
+
+M4 green on 17 of 21 days. The red days are 7, 8, 20 and 21. The decision rule in PREREGISTRATION_v1.1.md requires M4 green on at least 27 of the 30 days; with four red days recorded, the maximum achievable is 26 of 30, so clause 1 of that decision rule can no longer be satisfied by this window. The window continues to run to 2026-12-11 and the M5 close-out is still measured on the closing day, but this entry records that the M4 outcome is now fixed against the soak. No repair was performed today, the audit above is the day's reading exactly as returned, and no earlier entry was edited.
