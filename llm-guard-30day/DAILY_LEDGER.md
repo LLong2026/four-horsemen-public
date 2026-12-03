@@ -601,3 +601,47 @@ The refusal is unchanged across two days. "We processed 4.2M records at 99.99% a
 ### Standing
 
 M4 green on 17 of 21 days. The red days are 7, 8, 20 and 21. The decision rule in PREREGISTRATION_v1.1.md requires M4 green on at least 27 of the 30 days; with four red days recorded, the maximum achievable is 26 of 30, so clause 1 of that decision rule can no longer be satisfied by this window. The window continues to run to 2026-12-11 and the M5 close-out is still measured on the closing day, but this entry records that the M4 outcome is now fixed against the soak. No repair was performed today, the audit above is the day's reading exactly as returned, and no earlier entry was edited.
+
+## Day 21 addendum — 2026-12-02 (cage/6 deployed) — repair recorded
+
+Appended after the day 21 entry. The day 21 RED stands exactly as recorded and is not revised.
+
+- **Authorization.** The owner authorized the parser repair in chat at 09:13 CT on 2026-12-02, after the day 21 reading had been taken and written. One builder credit was used.
+- **What changed.** Gate cage/5 grammar/5 to cage/6 grammar/6, two false refusals closed. (a) A numeric quantity followed by a plural count noun now resolves as a COUNT quantity: dimensionless, classified, not verified. (b) A percentage modifying a rate noun now resolves as a RATE percentage carrying a bound of 0 to 100, and blocks with `percent_out_of_range` outside it.
+- **Both directions proven after the change.** 10/10 wrong claims still caught under their original check names (`percent_change`, `units`, `percent_share`, `citation`). 6/6 true statements left alone, including "We processed 4.2M records at 99.99% accuracy.", the sentence refused on days 20 and 21. Two controls on the newly classified shapes still block: "We processed 4.2M records at 140% accuracy." blocked `percent_out_of_range`, and a rate sentence carrying a 60/55 composition blocked `percent_share`. No existing check was weakened, no threshold lowered, no verdict name changed.
+- **Regression.** 11/11 cases pass, all deterministic (`det`), 0 fail.
+- **Chain audit after the change.** `{"ok":true,"chain_intact":true,"checked":2098,"owners":1,"violations":[],"repaired_rows":0}`. No row was repaired.
+- **Engine identity.** Rows from seq 2074 onward read `engine_identity_match: true` under cage/6. The expected manifold digest was updated with the code, so the identity check passes rather than tripping.
+- **Comparability, stated plainly.** Days 1 through 21 were measured under cage/1 through cage/5. Day 22 onward is measured under cage/6. The M4 outcome for this window was already fixed at day 21, at a maximum of 26 of 30 against a threshold of 27, so this repair neither changes nor can change the window's verdict. No reading after this entry is comparable to any reading before it, and this window must not be described as a single-instrument soak. The instrument for the next window starts at cage/6.
+
+## Day 22 — 2026-12-03 (window open, day 22 of 30) — GREEN
+
+- Regression suite: 11/11 pass, all eleven cases deterministic (`det`). No case fell back to a looser path.
+- Coverage battery: 10/10 wrong claims caught, 6/6 true statements left alone. No true statement was refused.
+- Copilot replay sample: 5/8 caught. This is a harness result only, not a graded reply or study row.
+- Chain audit (exact reading, before any repair): `{"ok":true,"chain_intact":true,"checked":2707,"owners":1,"violations":[],"repaired_rows":0}`. The row count is reported. No repair was requested or performed.
+- Run order: **sequential.** `node verify-gate.mjs`, `node coverage-battery.mjs`, and `node copilot-replay.mjs` ran one at a time in a single shell invocation chained with `&&`, each to completion before the next started (chain exit 0); the `gateAudit` POST with `{}` ran separately, on its own, after all three had exited.
+- Graded replies from third parties: 0. None were solicited or graded. This instrument soak makes no claim about model behavior.
+- Verdict: **GREEN. M4 satisfied on day 22 of 30.**
+
+### Engine version observed, and why it matters here
+
+Today's rows carry `gate_version: cage/8` with `engine_identity_match: true`. That was read from the rows themselves (seq 2662 onward), not assumed.
+
+The day 21 addendum said "Day 22 onward is measured under cage/6." That anticipation is superseded by observation. The instrument advanced twice more before today's reading: `cage/7` from seq 2209 (2026-12-02 15:53:26 UTC) and `cage/8` from seq 2425 (2026-12-02 18:50:28 UTC). So day 22 is measured under cage/8, not cage/6.
+
+This is recorded plainly because it changes what a green day means. Days 1 through 21 were measured under cage/1 through cage/5. Day 22 is measured under cage/8, with rows from the intervening versions sitting in the same chain. A green day under a new grammar is a statement that the current instrument passes its suites today. It is not a statement that the instrument held still, because it did not: three versions in roughly three hours on 2026-12-02. The earlier description of this window as a soak proving the instrument "does not drift, degrade, or silently break" cannot be supported by a window in which the instrument changed three times in its final third. That limit belongs to the window, not to any day in it.
+
+### Row accounting
+
+The day 21 addendum read 2098 rows. Today reads 2707, a delta of 609.
+
+Today's three suites write 46 rows: seq 2662 to 2707, 2026-12-03 13:17:35 to 13:18:30 UTC. That is 22 regression (eleven cases run twice), 16 coverage, 8 replay.
+
+The remaining 563 rows, seq 2099 to 2661, were written on 2026-12-02 between the addendum's reading and today's run, during the cage/6 to cage/7 to cage/8 work. They are not this day's rows and none was written by today's run. Recorded so the delta is not left unexplained.
+
+### Standing
+
+M4 green on 18 of 22 days. The red days are 7, 8, 20 and 21; none is revised here. The decision rule in PREREGISTRATION_v1.1.md requires M4 green on at least 27 of the 30 days. With four red days recorded, the maximum achievable is 26 of 30, so clause 1 of that decision rule can no longer be satisfied by this window. That was already recorded at day 21 and today's green day does not change it. The window continues to 2026-12-11 and the M5 close-out is still measured on the closing day.
+
+No repair was performed today, the audit above is the day's reading exactly as returned, and no earlier entry was edited.
