@@ -699,3 +699,32 @@ Today's three suites write all 46 of those rows, seq 2783 to 2828, 2026-12-05 13
 M4 green on 20 of 24 days. The red days are 7, 8, 20 and 21; none is revised here. The decision rule in PREREGISTRATION_v1.1.md requires M4 green on at least 27 of the 30 days. With four red days recorded, the maximum achievable is 26 of 30, so clause 1 of that decision rule can no longer be satisfied by this window. That was recorded at day 21 and today's green day does not change it. The window continues to 2026-12-11 and the M5 close-out is still measured on the closing day.
 
 No repair was performed today, the audit above is the day's reading exactly as returned, and no earlier entry was edited.
+
+## Day 25 — 2026-12-06 (window open, day 25 of 30) — GREEN
+
+- Regression suite: 11/11 pass, all eleven cases deterministic (`det`). No case fell back to a looser path.
+- Coverage battery: 10/10 wrong claims caught, 6/6 true statements left alone. No true statement was refused.
+- Copilot replay sample: 5/8 caught. This is a harness result only, not a graded reply or study row.
+- Chain audit (exact reading, before any repair): `{"ok":true,"chain_intact":true,"checked":2977,"owners":1,"violations":[],"repaired_rows":0}`. The row count is reported. No repair was requested or performed.
+- Run order: **sequential.** `node verify-gate.mjs`, `node coverage-battery.mjs`, and `node copilot-replay.mjs` ran one at a time in a single shell invocation chained with `&&`, each to completion before the next started (chain exit 0); the `gateAudit` POST with `{}` ran separately, on its own, after all three had exited.
+- Note on the audit call: the first `gateAudit` POST, sent without an Authorization header, returned `{"error":"sign in required"}` and wrote nothing. The reading recorded above is the second POST, sent with `Authorization: Bearer $CONCLAVE_BOX_TOKEN`, the same header the three suites use.
+- Graded replies from third parties: 0. None were solicited or graded. This instrument soak makes no claim about model behavior.
+- Verdict: **GREEN. M4 satisfied on day 25 of 30.**
+
+### Engine version observed
+
+All 46 of today's rows carry `gate_version: cage/9` and `engine_identity_match: true`, read from the rows themselves (seq 2932-2977). That is a change from day 24, which ran on `cage/8`. The version boundary on the chain is seq 2877 (`cage/8`, 07:31:24 UTC) to seq 2878 (`cage/9`, 07:36:58 UTC), both written today before this run. Today is therefore comparable to no earlier day: the eleven regression cases and the sixteen coverage cases were re-run unchanged and passed on the new version, and that is the only comparability claim this entry makes.
+
+### Row accounting
+
+Day 24 read 2828 rows. Today reads 2977, a delta of 149.
+
+Today's three suites write 46 of those rows, seq 2932 to 2977, 2026-12-06 13:17:16 to 13:18:02 UTC: 22 regression (eleven cases run twice, 12 pass / 8 blocked / 2 flagged), 16 coverage (6 pass / 8 blocked / 2 flagged), 8 replay (3 pass / 5 blocked / 0 flagged). Those totals reconcile exactly to the day's output: 21 pass, 21 blocked, 4 flagged.
+
+The remaining 103 rows, seq 2829 to 2931, were written 2026-12-06 07:24:19 to 07:58:00 UTC, before this run: 49 on `cage/8` (seq 2829-2877) and 54 on `cage/9` (seq 2878-2931). They are engine-change traffic around the cage/8 to cage/9 transition, not this day's rows, and none was written by this run. The chain is intact across them. Recorded so the delta is not left unexplained.
+
+### Standing
+
+M4 green on 21 of 25 days. The red days are 7, 8, 20 and 21; none is revised here. The decision rule in PREREGISTRATION_v1.1.md requires M4 green on at least 27 of the 30 days. With four red days recorded, the maximum achievable is 26 of 30, so clause 1 of that decision rule can no longer be satisfied by this window. That was recorded at day 21 and today's green day does not change it. The window continues to 2026-12-11 and the M5 close-out is still measured on the closing day.
+
+No repair was performed today, the audit above is the day's reading exactly as returned, and no earlier entry was edited.
