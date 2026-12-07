@@ -728,3 +728,35 @@ The remaining 103 rows, seq 2829 to 2931, were written 2026-12-06 07:24:19 to 07
 M4 green on 21 of 25 days. The red days are 7, 8, 20 and 21; none is revised here. The decision rule in PREREGISTRATION_v1.1.md requires M4 green on at least 27 of the 30 days. With four red days recorded, the maximum achievable is 26 of 30, so clause 1 of that decision rule can no longer be satisfied by this window. That was recorded at day 21 and today's green day does not change it. The window continues to 2026-12-11 and the M5 close-out is still measured on the closing day.
 
 No repair was performed today, the audit above is the day's reading exactly as returned, and no earlier entry was edited.
+
+## Day 26 — 2026-12-07 (window open, day 26 of 30) — GREEN
+
+- Regression suite: 11/11 pass, all eleven cases deterministic (`det`). No case fell back to a looser path.
+- Coverage battery: 10/10 wrong claims caught, 6/6 true statements left alone. No true statement was refused.
+- Copilot replay sample: 5/8 caught. This is a harness result only, not a graded reply or study row.
+- Chain audit (exact reading, before any repair): `{"ok":true,"chain_intact":true,"checked":3030,"owners":1,"violations":[],"repaired_rows":0}`. The row count is reported. No repair was requested or performed.
+- Run order: **sequential.** `node verify-gate.mjs`, `node coverage-battery.mjs`, and `node copilot-replay.mjs` ran one at a time in a single shell invocation chained with `&&`, each to completion before the next started (chain exit 0); the `gateAudit` POST with `{}` ran separately, on its own, after all three had exited.
+- Graded replies from third parties: 0. None were solicited or graded. This instrument soak makes no claim about model behavior.
+- Verdict: **GREEN. M4 satisfied on day 26 of 30.**
+
+### Engine version observed
+
+All 46 of today's rows carry `gate_version: cage/9` and `engine_identity_match: true`, read from the rows themselves (seq 2985-3030). Same version as day 25, so today is comparable to day 25 and to no day before it.
+
+### Row accounting
+
+Day 25 read 2977 rows. Today reads 3030, a delta of 53.
+
+Today's three suites write 46 of those rows, seq 2985 to 3030, 2026-12-07 13:20:34 to 13:21:46 UTC: 22 regression (eleven cases run twice, 12 pass / 8 blocked / 2 flagged), 16 coverage (6 pass / 8 blocked / 2 flagged), 8 replay (3 pass / 5 blocked / 0 flagged). Those totals reconcile exactly to the day's output: 21 pass, 21 blocked, 4 flagged.
+
+The remaining 7 rows, seq 2978 to 2984, were written 2026-12-06 15:55 to 17:24 UTC, after the day 25 reading and before today's run: ad-hoc probe sentences (repeats of the Eiffel Tower unit mismatch, and two ledger row-count sentences), 5 blocked and 2 pass, all `cage/9`. None was written by today's run. The chain is intact across them. Recorded so the delta is not left unexplained.
+
+### Observation outside the graded suites
+
+The two passing rows in that gap assert ledger row counts: "The ledger holds 2,980 rows." (seq 2982) and "The ledger holds 99,999 rows." (seq 2984). The second is false against this day's reading of 3,030 rows and passed. These are ad-hoc probe sentences, not two of the sixteen coverage cases, so the coverage result of 10/10 and 6/6 stands as measured and no graded case was altered. It is recorded here because a fabricated row count passing is the same class of miss as the fabricated case law already on the record: the grammar does not model a claim about the ledger's own size. It is not counted as a graded result and it changes no metric.
+
+### Standing
+
+M4 green on 22 of 26 days. The red days are 7, 8, 20 and 21; none is revised here. The decision rule in PREREGISTRATION_v1.1.md requires M4 green on at least 27 of the 30 days. With four red days recorded, the maximum achievable is 26 of 30, so clause 1 of that decision rule can no longer be satisfied by this window. That was recorded at day 21 and today's green day does not change it. The window continues to 2026-12-11 and the M5 close-out is still measured on the closing day.
+
+No repair was performed today, the audit above is the day's reading exactly as returned, and no earlier entry was edited.
