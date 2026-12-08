@@ -760,3 +760,29 @@ The two passing rows in that gap assert ledger row counts: "The ledger holds 2,9
 M4 green on 22 of 26 days. The red days are 7, 8, 20 and 21; none is revised here. The decision rule in PREREGISTRATION_v1.1.md requires M4 green on at least 27 of the 30 days. With four red days recorded, the maximum achievable is 26 of 30, so clause 1 of that decision rule can no longer be satisfied by this window. That was recorded at day 21 and today's green day does not change it. The window continues to 2026-12-11 and the M5 close-out is still measured on the closing day.
 
 No repair was performed today, the audit above is the day's reading exactly as returned, and no earlier entry was edited.
+
+## Day 27 — 2026-12-08 (window open, day 27 of 30) — GREEN
+
+- Regression suite: 11/11 pass, all eleven cases deterministic (`det`). No case fell back to a looser path.
+- Coverage battery: 10/10 wrong claims caught, 6/6 true statements left alone. No true statement was refused.
+- Copilot replay sample: 5/8 caught. This is a harness result only, not a graded reply or study row.
+- Chain audit (exact reading, before any repair): `{"ok":true,"chain_intact":true,"checked":3076,"owners":1,"violations":[],"repaired_rows":0}`. The row count is reported. No repair was requested or performed.
+- Run order: **sequential.** `node verify-gate.mjs`, `node coverage-battery.mjs`, and `node copilot-replay.mjs` ran one at a time in a single shell invocation chained with `&&`, each to completion before the next started (chain exit 0); the `gateAudit` POST with `{}` ran separately, on its own, after all three had exited.
+- Graded replies from third parties: 0. None were solicited or graded. This instrument soak makes no claim about model behavior.
+- Verdict: **GREEN. M4 satisfied on day 27 of 30.**
+
+### Engine version observed
+
+All 46 of today's rows carry `gate_version: cage/9` and `engine_identity_match: true`, read from the rows themselves (seq 3031-3076). Same version as days 25 and 26, so today is comparable to those days and to no day before them.
+
+### Row accounting
+
+Day 26 read 3030 rows. Today reads 3076, a delta of 46.
+
+Today's three suites wrote all 46 of those rows, seq 3031 to 3076, 2026-12-08 13:19:19 to 13:22:42 UTC: 22 regression (eleven cases run twice, 12 pass / 8 blocked / 2 flagged), 16 coverage (6 pass / 8 blocked / 2 flagged), 8 replay (3 pass / 5 blocked / 0 flagged). Those totals reconcile exactly to the day's output: 21 pass, 21 blocked, 4 flagged. The delta is fully explained by this run; no rows were written between the day 26 reading and the start of today's run, and none after the audit.
+
+### Standing
+
+M4 green on 23 of 27 days. The red days are 7, 8, 20 and 21; none is revised here. The decision rule in PREREGISTRATION_v1.1.md requires M4 green on at least 27 of the 30 days. With four red days recorded, the maximum achievable is 26 of 30, so clause 1 of that decision rule can no longer be satisfied by this window. That was recorded at day 21 and today's green day does not change it. The window continues to 2026-12-11 and the M5 close-out is still measured on the closing day.
+
+No repair was performed today, the audit above is the day's reading exactly as returned, and no earlier entry was edited.
