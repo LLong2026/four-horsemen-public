@@ -29,7 +29,7 @@ Per-transaction Bitcoin anchoring cost ~$0.30-0.65 (mainnet, Oct 18 2026 session
 - Target: < $0.001 per anchor including amortized reserve. Bitcoin batch anchoring remains the permanence tier; XRPL adds the velocity tier. Two-tier anchoring = the tested architecture.
 
 ## Disclosures (pre-registered)
-- XRPL is a different trust model (validators, not proof-of-work); memo anchoring notarizes existence, not permanence. This is disclosed, not hidden: the two rails serve different tiers.
+- XRPL is a different trust model (validators, not proof-of-work); memo anchoring records existence, not permanence. This is disclosed, not hidden: the two rails serve different tiers.
 - XRPL account creation requires a base reserve (~1 XRP, returned on deletion); this is a setup cost, disclosed in the runlog.
 - Failure handling: any mid-suite failure records exact state, no silent partial results, remediation surfaced to Leon.
 - No customer data, no tenant data, no real settlement value moves at any point. Simulated receipts only (Mirror Co. / SIM corpus where needed).
@@ -37,4 +37,4 @@ Per-transaction Bitcoin anchoring cost ~$0.30-0.65 (mainnet, Oct 18 2026 session
 ## Execution order (frozen)
 1. Retrofitted URIB mapping spec frozen (RETROFIT_URIB_XRP.md) — no LLM in the mapping path.
 2. Testnet-style scoped run on XRPL mainnet (fees negligible) OR Testnet first if owner directs.
-3. G1-G6 suite, runlog, receipts, Zenodo publication, Bitcoin batch-anchor of the XRP runlog digest (the two rails cross-notarize).
+3. G1-G6 suite, runlog, receipts, Zenodo publication, Bitcoin batch-anchor of the XRP runlog digest (the two rails cross-anchor).
