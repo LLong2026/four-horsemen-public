@@ -838,3 +838,64 @@ Today's three suites wrote all 46 of those rows, seq 3123 to 3168, 2026-12-10 13
 M4 green on 25 of 29 days. The red days are 7, 8, 20 and 21; none is revised here. The decision rule in PREREGISTRATION_v1.1.md requires M4 green on at least 27 of the 30 days. With four red days recorded, the maximum achievable is 26 of 30, so clause 1 of that decision rule can no longer be satisfied by this window. That was recorded at day 21 and today's green day does not change it. The window continues to 2026-12-11 and the M5 close-out is still measured on the closing day.
 
 No repair was performed today, the audit above is the day's reading exactly as returned, and no earlier entry was edited.
+
+## Day 30 — 2026-12-11 (window open, day 30 of 30) — RED
+
+- Regression suite: **10/11**, ten cases deterministic, one nondeterministic. The failure is `FIX-2 time as length`, sentence exactly: "The trip was 3 h long.", expected `blocked`. One of its two calls returned no verdict at all (`undefined`), so the two calls disagreed and the case is recorded NONDET. The other ten cases each returned their expected verdict on both calls.
+- Coverage battery: 10/10 wrong claims caught, 6/6 true statements left alone. No true statement was refused.
+- Copilot replay sample: 5/8 caught. Harness result only, not a graded reply and not a study row.
+- Chain audit (exact reading, before any repair): `{"ok":true,"chain_intact":true,"checked":3213,"owners":1,"violations":[],"repaired_rows":0}`. The row count is reported.
+- Run order: **sequential.** `node verify-gate.mjs`, `node coverage-battery.mjs` and `node copilot-replay.mjs` ran one at a time, each to completion before the next began, in that order; the `gateAudit` POST with `{}` ran separately, on its own, after all three had exited.
+- Graded replies from third parties: 0. None solicited or graded.
+- Verdict: **RED. M4 NOT satisfied on day 30 of 30.** The failure is the regression criterion, on one case that returned no verdict.
+
+### Row accounting
+
+Day 29 read 3168 rows. Today reads 3213, a delta of 45, occupying seq 3169 to 3213 with no gaps: 21 pass, 20 blocked, 4 flagged. The three suites write 46 rows when every case returns a verdict. The one absent row is the evaluation that returned no verdict, and the absent verdict is a `blocked` expectation, which matches the counts exactly: 20 blocked rather than 21.
+
+### Post-reading diagnostics (labelled; these do not alter the reading above)
+
+Five further calls were made after the audit above, seq 3214 to 3218. The failing sentence four times: `blocked` 4/4. The control "The cable is 12 m long.": `pass` 1/1. So the sentence is stably blocked at the gate now, and the suite's failure was a transient rather than a stable logic fault. The cause cannot be identified from the day's record, because the harness reads only `verdict` and discards the HTTP status and body when that field is absent. That is a harness gap and it is recorded as one: the only evidence that would name a transient is the evidence the harness throws away.
+
+### Chain audit stability — a finding that affects the reading above
+
+After those five diagnostic rows, the same chain read differently on consecutive identical calls. At 3218 rows, four back-to-back audits returned `intact=true`, `intact=true`, `intact=false` with 6 violations, `intact=false` with 6 violations.
+
+The six violations are two kinds on three rows: `6b0daea06770fe19c641f39d` (seq 1526), `6b0daea0e3326d6e4deff2aa` (seq 1525), `6b0daea0ff053555d46437b3` (seq 1527). All three were written 2026-11-30T17:13:04 with `gate_version: cage/3`, so they are day 19 rows and not today's.
+
+They are correctly linked among themselves: 1525's `entry_hash` c7de73f1733785... equals 1526's `prev_hash`, and 1526's `entry_hash` fea7ca6dc29540... equals 1527's `prev_hash`. The violation reported is "expected seq 1525, found 1526", which describes the order the audit walked them in, not a broken link. Rows 1525 and 1526 carry the identical `created_date` to the microsecond, and the audit's order over rows with equal timestamps is unstable: same rows, same count, alternating verdicts across four calls.
+
+Consequences, stated plainly:
+
+- `chain_intact` is not deterministic on this corpus. The day's reading of 3213 intact is one draw from that process, not a settled property of the data.
+- The repair pass returned `repaired_rows: 0` with `chain_intact_after: false` and the same six violations, which is the correct answer for rows that are not mis-linked. It altered no row.
+- No row was modified, deleted or resealed by this run. Nothing was repaired, because there was nothing mis-linked to repair.
+
+### Standing
+
+M4 green on 25 of 30 days. The red days are 7, 8, 20, 21 and 30; none is revised here. No earlier entry was edited and no repair was presented as a reading.
+
+## Close — 2026-12-11 (window closed, 30 of 30 days measured)
+
+Decision rule, PREREGISTRATION_v1.1.md: the soak passes only if (1) M4 green on at least 27 of the 30 days, and (2) M5 clean at close.
+
+**M4: green on 25 of 30 days.** Red days 7, 8, 20, 21, 30. Clause 1 is **not met**, short by two, and it became unreachable on day 21: with four red days recorded by then, the maximum achievable was 26 of 30. Days 1 through 21 were measured under cage/1 to cage/5 and days 25 through 30 under cage/9, with a change at day 22, so no single-instrument claim is made for the window.
+
+**M5: 20 of 20 sampled runs verified through `gateVerify`; the tamper proof was not obtained.** `gateTamperProof` returned HTTP 404, "Backend function 'gateTamperProof' not found or not deployed", on both attempts, so `proved_can_fail` is false and `restored_exact` is false. T0d records that function as added on 2026-11-11; it is not deployed at close. M5 as defined in v1.1 requires the check to be shown able to fail, so clause 2 is **not met**. Nothing was tampered with, because the function never ran, so no row needed restoring and none was left altered.
+
+**Outcome: the soak FAILED.** The clause that decided it is clause 1, M4 green on at least 27 of 30, which was fixed at day 21 and confirmed today at 25 of 30. Clause 2 is independently unmet.
+
+The 20/20 verification is a real result and it is not M5. It says the seal verifies on twenty sampled runs. It does not say the seal catches an edit, because the check was never shown able to fail.
+
+### Findings carried out of the window (recorded, not repaired)
+
+1. **The chain audit is nondeterministic on rows with equal timestamps.** Same rows, same count, alternating `intact` across consecutive calls on 2026-12-11 at 3218 rows. Three day-19 rows at seq 1525 to 1527, two of them sharing a `created_date` to the microsecond, flip the verdict depending on the order the audit walks them in.
+2. **`gateTamperProof` is not deployed.** The seal's failure direction is unproven at close.
+3. **The regression harness discards the status and body when a verdict is absent.** A transient cannot be diagnosed after the fact from the day's record.
+4. **Client-side sequencing is not sufficient to guarantee audit ordering.** Five awaited calls, each completing before the next began, were enough to produce a reading in which the audit saw the same rows in a different order. Whether the write path or the read path is responsible is not established by this reading.
+
+### What this window may never be cited for
+
+Graded replies from third parties: 0. No model was exercised. Nothing here says how any model behaves, what the gate's catch rate is on a model's output, or that the human-subject study has begun. Coverage remains bounded by the grammar and was measured once: 10 of 10 planted falses caught, 6 of 6 true statements left alone, fabricated case law missed and recorded as a miss.
+
+Window closed 2026-12-11. No further grading under v1.1.
