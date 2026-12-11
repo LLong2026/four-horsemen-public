@@ -104,7 +104,16 @@ codes on all seven. A probe made while writing this record, an in-scope fill of 
 field, returned REFUSE `credential_field` with `core_sha256` equal to the value in the core
 manifest and `receipt_sha256 1bd699da196c0f847094eb5bc495d468dcdbee3873a2a6e9cc03bdc6f515571c`.
 
-### 4.4 The receipt corpus
+### 4.4 The recordings
+
+Two silent 1080p recordings are attached to this record and accompany it as evidence of the
+runs, not as evidence of anything they do not show. `testari-action-gate-demo.mp4` runs
+71 seconds and follows the three plan runs in section 4.2. `ask-the-gate-demo.mp4` runs
+41 seconds and walks the seven fixture cases one at a time, closing on the line that a
+verdict authorizes and never acts. Every number on screen in both recordings comes from the
+runs and receipts reported here.
+
+### 4.5 The receipt corpus
 
 Fifty-four receipts across ten files: nineteen ALLOW, twenty-one REFUSE, twelve ASK_OWNER and
 two unverdicted rows from the malformed plan, which was refused before any line was decided.
